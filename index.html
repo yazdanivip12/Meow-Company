@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meow Company — Mini App</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="https://unpkg.com/@tonconnect/ui@latest/dist/tonconnect-ui.min.js"></script>
+  <style>
+    :root {
+      --bg: #0d1017;
+      --card: #161b26;
+      --accent: #f5b942;
+      --accent-2: #4fd1c5;
+      --text: #f3f6fb;
+      --muted: #9aa5b8;
+      --danger: #f87171;
+      --ok: #34d399;
+      --border: rgba(255, 255, 255, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #1b2234 0%, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 18px;
+    }
+    .app {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand img {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--accent);
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .stat {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .stat span {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    .stat strong {
+      font-size: 1.15rem;
+      color: var(--accent);
+    }
+    .tap-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 0 6px;
+    }
+    .tap-btn {
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      border: 4px solid rgba(245, 185, 66, 0.45);
+      background: radial-gradient(circle at 35% 30%, #2a3550, #121722);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.08s ease;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.45);
+    }
+    .tap-btn:active {
+      transform: scale(0.94);
+    }
+    .tap-btn img {
+      width: 128px;
+      height: 128px;
+      border-radius: 50%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+    .hold-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .badge {
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+    }
+    .badge.ok { border-color: rgba(52, 211, 153, 0.45); color: var(--ok); }
+    .badge.warn { border-color: rgba(248, 113, 113, 0.45); color: var(--danger); }
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    button.action {
+      flex: 1;
+      min-width: 130px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+    button.primary {
+      background: var(--accent);
+      color: #111;
+    }
+    button.secondary {
+      background: rgba(79, 209, 197, 0.16);
+      color: var(--accent-2);
+      border: 1px solid rgba(79, 209, 197, 0.35);
+    }
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .log {
+      font-size: 0.8rem;
+      color: var(--muted);
+      min-height: 20px;
+      margin-top: 4px;
+    }
+    code {
+      font-size: 0.72rem;
+      word-break: break-all;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="header">
+      <div class="brand">
+        <img
+          src="https://yazdanivip12.github.io/Meow-Company/IMG_20261227_234854_160.jpg"
+          alt="Meow Company Logo"
+        />
+        <div>
+          <h1>Meow Company</h1>
+          <p>شرط برداشت: نگهداری حداقل ۵,۰۰۰ $MEOW</p>
+        </div>
+      </div>
+      <div id="ton-connect-button"></div>
+    </div>
+
+    <div class="card">
+      <div class="stats">
+        <div class="stat">
+          <span>امتیاز بازی</span>
+          <strong id="score">0</strong>
+        </div>
+        <div class="stat">
+          <span>موجودی $MEOW در ولت</span>
+          <strong id="meow-balance">—</strong>
+        </div>
+      </div>
+
+      <div class="tap-area">
+        <button class="tap-btn" id="tap-btn" aria-label="Tap Meow">
+          <img
+            src="https://yazdanivip12.github.io/Meow-Company/IMG_20261227_234854_160.jpg"
+            alt="Tap"
+          />
+        </button>
+        <small style="color: var(--muted)">برای جمع‌آوری امتیاز ضربه بزنید</small>
+      </div>
+    </div>
+
+    <div class="card hold-box">
+      <div id="hold-status" class="badge">
+        ابتدا کیف‌پول TON خود را متصل کنید تا موجودی <strong>$MEOW</strong> بررسی شود.
+      </div>
+
+      <div class="actions">
+        <button class="secondary" id="refresh-btn" disabled>بررسی مجدد موجودی</button>
+        <button class="primary" id="withdraw-btn" disabled>ثبت درخواست برداشت</button>
+      </div>
+
+      <div class="log" id="status-log"></div>
+      <div>Jetton: <code>EQCIivl3ugME2kT3msKVIivwlLPOKBj_NDaooLMNeR_EeoXo</code></div>
+    </div>
+  </div>
+
+  <script>
+    const CONFIG = {
+      manifestUrl: "https://yazdanivip12.github.io/Meow-Company/tonconnect-manifest.json",
+      jettonMaster: "EQCIivl3ugME2kT3msKVIivwlLPOKBj_NDaooLMNeR_EeoXo",
+      adminTreasury: "UQCSXoE_j25u6t2xnB4KFhyoEFS-71-CevTJ5H2V2m06QpML",
+      requiredMeowHold: 5000
+    };
+
+    const tg = window.Telegram?.WebApp;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+    }
+
+    const tonConnectUI = new TONCONNECT_UI.TonConnectUI({
+      manifestUrl: CONFIG.manifestUrl,
+      buttonRootId: "ton-connect-button"
+    });
+
+    const scoreEl = document.getElementById("score");
+    const balanceEl = document.getElementById("meow-balance");
+    const holdStatusEl = document.getElementById("hold-status");
+    const refreshBtn = document.getElementById("refresh-btn");
+    const withdrawBtn = document.getElementById("withdraw-btn");
+    const logEl = document.getElementById("status-log");
+    const tapBtn = document.getElementById("tap-btn");
+
+    let score = Number(localStorage.getItem("meow_score") || "0");
+    let currentWalletAddress = null;
+    let currentMeowBalance = 0;
+    let isEligible = false;
+
+    scoreEl.textContent = score.toLocaleString("fa-IR");
+
+    tapBtn.addEventListener("click", () => {
+      score += 1;
+      localStorage.setItem("meow_score", String(score));
+      scoreEl.textContent = score.toLocaleString("fa-IR");
+    });
+
+    function setLog(msg) {
+      logEl.textContent = msg;
+    }
+
+    function updateHoldUI() {
+      if (!currentWalletAddress) {
+        isEligible = false;
+        balanceEl.textContent = "—";
+        refreshBtn.disabled = true;
+        withdrawBtn.disabled = true;
+        holdStatusEl.className = "badge";
+        holdStatusEl.innerHTML =
+          "ابتدا کیف‌پول TON خود را متصل کنید تا موجودی <strong>$MEOW</strong> بررسی شود.";
+        return;
+      }
+
+      refreshBtn.disabled = false;
+      balanceEl.textContent = currentMeowBalance.toLocaleString("fa-IR", {
+        maximumFractionDigits: 2
+      });
+
+      if (currentMeowBalance >= CONFIG.requiredMeowHold) {
+        isEligible = true;
+        withdrawBtn.disabled = false;
+        holdStatusEl.className = "badge ok";
+        holdStatusEl.innerHTML =
+          `شرط نگهداری برقرار است (${CONFIG.requiredMeowHold.toLocaleString("fa-IR")} $MEOW). امکان برداشت فعال شد.`;
+      } else {
+        isEligible = false;
+        withdrawBtn.disabled = true;
+        const missing = (CONFIG.requiredMeowHold - currentMeowBalance).toLocaleString("fa-IR", {
+          maximumFractionDigits: 2
+        });
+        holdStatusEl.className = "badge warn";
+        holdStatusEl.innerHTML =
+          `برای برداشت باید حداقل <strong>${CONFIG.requiredMeowHold.toLocaleString("fa-IR")} $MEOW</strong> در ولت داشته باشید (کمبود: ${missing} $MEOW).`;
+      }
+    }
+
+    async function fetchMeowBalance(walletAddress) {
+      setLog("در حال استعلام موجودی $MEOW از شبکه TON...");
+      try {
+        const url =
+          `https://tonapi.io/v2/accounts/${encodeURIComponent(walletAddress)}/jettons/${encodeURIComponent(CONFIG.jettonMaster)}`;
+        const res = await fetch(url);
+
+        if (res.status === 404) {
+          currentMeowBalance = 0;
+          updateHoldUI();
+          setLog("در این کیف‌پول هیچ موجودی $MEOW ثبت نشده است.");
+          return;
+        }
+
+        if (!res.ok) {
+          throw new Error("خطا در دریافت اطلاعات از TonAPI");
+        }
+
+        const data = await res.json();
+        const decimals = Number(data?.jetton?.decimals ?? 9);
+        const rawBalance = BigInt(data?.balance ?? "0");
+        currentMeowBalance = Number(rawBalance) / Math.pow(10, decimals);
+
+        updateHoldUI();
+        setLog("موجودی با موفقیت به‌روزرسانی شد.");
+      } catch (err) {
+        console.error(err);
+        isEligible = false;
+        withdrawBtn.disabled = true;
+        setLog("خطا در بررسی موجودی؛ چند لحظه بعد دوباره تلاش کنید.");
+      }
+    }
+
+    tonConnectUI.onStatusChange((wallet) => {
+      if (wallet?.account?.address) {
+        currentWalletAddress = wallet.account.address;
+        fetchMeowBalance(currentWalletAddress);
+      } else {
+        currentWalletAddress = null;
+        currentMeowBalance = 0;
+        updateHoldUI();
+        setLog("کیف‌پول قطع شد.");
+      }
+    });
+
+    refreshBtn.addEventListener("click", () => {
+      if (currentWalletAddress) {
+        fetchMeowBalance(currentWalletAddress);
+      }
+    });
+
+    withdrawBtn.addEventListener("click", async () => {
+      if (!currentWalletAddress || !isEligible) return;
+      if (score <= 0) {
+        setLog("ابتدا امتیازی برای برداشت جمع کنید.");
+        return;
+      }
+
+      // بدون هیچ تراکنش 0.05 TON؛ فقط ثبت درخواست برای بررسی سمت سرور/ربات
+      const payload = {
+        action: "withdraw_request",
+        wallet: currentWalletAddress,
+        jettonMaster: CONFIG.jettonMaster,
+        requiredHold: CONFIG.requiredMeowHold,
+        balanceAtCheck: currentMeowBalance,
+        score
+      };
+
+      if (tg?.sendData) {
+        tg.sendData(JSON.stringify(payload));
+        setLog("درخواست برداشت برای ربات ارسال شد.");
+      } else {
+        setLog("درخواست برداشت آماده شد (در محیط تلگرام مستقیماً برای ربات ارسال می‌شود).");
+      }
+    });
+  </script>
+</body>
+</html>
