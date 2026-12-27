@@ -1,238 +1,354 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Meow Company — Mini App</title>
+  <title>Meow Company — Tycoon Mini App</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script src="https://unpkg.com/@tonconnect/ui@latest/dist/tonconnect-ui.min.js"></script>
   <style>
     :root {
-      --bg: #0d1017;
-      --card: #161b26;
-      --accent: #f5b942;
-      --accent-2: #4fd1c5;
-      --text: #f3f6fb;
-      --muted: #9aa5b8;
-      --danger: #f87171;
-      --ok: #34d399;
+      --bg: #0b0e14;
+      --panel: #131824;
+      --panel-2: #1a2132;
+      --gold: #f5b942;
+      --gold-soft: rgba(245, 185, 66, 0.16);
+      --cyan: #38bdf8;
+      --green: #22c55e;
+      --red: #f87171;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
       --border: rgba(255, 255, 255, 0.08);
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top, #1b2234 0%, var(--bg) 60%);
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(245, 185, 66, 0.14), transparent 45%),
+        radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.12), transparent 40%),
+        var(--bg);
       color: var(--text);
       min-height: 100vh;
       display: flex;
       justify-content: center;
-      padding: 18px;
+      padding: 14px 14px 86px;
     }
     .app {
       width: 100%;
       max-width: 440px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
-    .header {
-      background: var(--card);
+    .topbar {
+      background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 16px;
+      border-radius: 18px;
+      padding: 12px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
+      min-width: 0;
     }
     .brand img {
-      width: 52px;
-      height: 52px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
       object-fit: cover;
-      border: 2px solid var(--accent);
+      border: 2px solid var(--gold);
+      flex-shrink: 0;
     }
-    .brand h1 {
-      margin: 0;
-      font-size: 1.05rem;
+    .brand-title {
+      font-weight: 800;
+      font-size: 0.98rem;
+      line-height: 1.15;
     }
-    .brand p {
-      margin: 2px 0 0;
-      font-size: 0.78rem;
+    .brand-sub {
+      font-size: 0.72rem;
       color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 18px;
-    }
-    .stats {
+    .kpi-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 14px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
     }
-    .stat {
-      background: rgba(255, 255, 255, 0.03);
+    .kpi {
+      background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 12px;
+      padding: 10px;
     }
-    .stat span {
+    .kpi span {
       display: block;
-      font-size: 0.75rem;
+      font-size: 0.68rem;
       color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
     }
-    .stat strong {
-      font-size: 1.15rem;
-      color: var(--accent);
+    .kpi strong {
+      font-size: 0.98rem;
+      color: var(--gold);
     }
-    .tap-area {
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+    }
+    .tab-pane { display: none; flex-direction: column; gap: 12px; }
+    .tab-pane.active { display: flex; }
+    .rank-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .progress {
+      height: 8px;
+      background: var(--panel-2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress > div {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--cyan));
+      transition: width 0.2s ease;
+    }
+    .tap-stage {
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 10px;
-      padding: 12px 0 6px;
+      padding: 14px 0 6px;
     }
-    .tap-btn {
-      width: 170px;
-      height: 170px;
+    .tap-ring {
+      width: 184px;
+      height: 184px;
       border-radius: 50%;
-      border: 4px solid rgba(245, 185, 66, 0.45);
-      background: radial-gradient(circle at 35% 30%, #2a3550, #121722);
-      cursor: pointer;
+      border: 3px solid rgba(245, 185, 66, 0.45);
+      background: radial-gradient(circle at 35% 30%, #24304a, #0e131d);
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.08s ease;
-      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.45);
+      cursor: pointer;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+      transition: transform 0.07s ease;
     }
-    .tap-btn:active {
-      transform: scale(0.94);
-    }
-    .tap-btn img {
-      width: 128px;
-      height: 128px;
+    .tap-ring:active { transform: scale(0.94); }
+    .tap-ring img {
+      width: 142px;
+      height: 142px;
       border-radius: 50%;
       object-fit: cover;
       pointer-events: none;
     }
-    .hold-box {
+    .energy-bar {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .dept-list {
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
-    .badge {
-      padding: 10px 12px;
+    .dept {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .dept h4 { margin: 0 0 3px; font-size: 0.92rem; }
+    .dept p { margin: 0; font-size: 0.76rem; color: var(--muted); }
+    .btn {
+      border: none;
       border-radius: 12px;
-      font-size: 0.85rem;
-      line-height: 1.5;
-      background: rgba(255, 255, 255, 0.04);
+      padding: 10px 13px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-gold { background: var(--gold); color: #0b0e14; }
+    .btn-cyan {
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--cyan);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .status-box {
+      padding: 11px 12px;
+      border-radius: 12px;
+      font-size: 0.83rem;
+      line-height: 1.45;
+      background: var(--panel-2);
       border: 1px solid var(--border);
     }
-    .badge.ok { border-color: rgba(52, 211, 153, 0.45); color: var(--ok); }
-    .badge.warn { border-color: rgba(248, 113, 113, 0.45); color: var(--danger); }
-    .actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
+    .status-box.ok { border-color: rgba(34, 197, 94, 0.45); color: var(--green); }
+    .status-box.warn { border-color: rgba(248, 113, 113, 0.45); color: var(--red); }
+    .actions-row { display: flex; gap: 8px; margin-top: 10px; }
+    .actions-row .btn { flex: 1; }
+    .log { margin-top: 8px; font-size: 0.78rem; color: var(--muted); min-height: 18px; }
+    code { font-size: 0.7rem; word-break: break-all; color: var(--muted); }
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 440px;
+      background: rgba(13, 17, 26, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 8px 6px 12px;
+      gap: 4px;
     }
-    button.action {
-      flex: 1;
-      min-width: 130px;
-      padding: 12px 14px;
-      border-radius: 14px;
+    .nav-btn {
+      background: transparent;
       border: none;
+      color: var(--muted);
+      font-size: 0.75rem;
       font-weight: 700;
-      font-size: 0.92rem;
+      padding: 8px 4px;
+      border-radius: 10px;
       cursor: pointer;
     }
-    button.primary {
-      background: var(--accent);
-      color: #111;
-    }
-    button.secondary {
-      background: rgba(79, 209, 197, 0.16);
-      color: var(--accent-2);
-      border: 1px solid rgba(79, 209, 197, 0.35);
-    }
-    button:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-    .log {
-      font-size: 0.8rem;
-      color: var(--muted);
-      min-height: 20px;
-      margin-top: 4px;
-    }
-    code {
-      font-size: 0.72rem;
-      word-break: break-all;
-      color: var(--muted);
+    .nav-btn.active {
+      background: var(--gold-soft);
+      color: var(--gold);
     }
   </style>
 </head>
 <body>
   <div class="app">
-    <div class="header">
+    <div class="topbar">
       <div class="brand">
-        <img
-          src="https://yazdanivip12.github.io/Meow-Company/IMG_20261227_234854_160.jpg"
-          alt="Meow Company Logo"
-        />
+        <img src="https://yazdanivip12.github.io/Meow-Company/IMG_20261227_234854_160.jpg" alt="Meow Company" />
         <div>
-          <h1>Meow Company</h1>
-          <p>شرط برداشت: نگهداری حداقل ۵,۰۰۰ $MEOW</p>
+          <div class="brand-title">Meow Company</div>
+          <div class="brand-sub">Woof × Victor Tycoon</div>
         </div>
       </div>
       <div id="ton-connect-button"></div>
     </div>
 
-    <div class="card">
-      <div class="stats">
-        <div class="stat">
-          <span>امتیاز بازی</span>
-          <strong id="score">0</strong>
-        </div>
-        <div class="stat">
-          <span>موجودی $MEOW در ولت</span>
-          <strong id="meow-balance">—</strong>
-        </div>
+    <div class="kpi-grid">
+      <div class="kpi">
+        <span>Company Pts</span>
+        <strong id="kpi-points">0</strong>
       </div>
-
-      <div class="tap-area">
-        <button class="tap-btn" id="tap-btn" aria-label="Tap Meow">
-          <img
-            src="https://yazdanivip12.github.io/Meow-Company/IMG_20261227_234854_160.jpg"
-            alt="Tap"
-          />
-        </button>
-        <small style="color: var(--muted)">برای جمع‌آوری امتیاز ضربه بزنید</small>
+      <div class="kpi">
+        <span>Profit / Hr</span>
+        <strong id="kpi-pph">+0</strong>
+      </div>
+      <div class="kpi">
+        <span>$MEOW Hold</span>
+        <strong id="kpi-meow">—</strong>
       </div>
     </div>
 
-    <div class="card hold-box">
-      <div id="hold-status" class="badge">
-        ابتدا کیف‌پول TON خود را متصل کنید تا موجودی <strong>$MEOW</strong> بررسی شود.
-      </div>
+    <!-- OFFICE TAB -->
+    <section id="tab-office" class="tab-pane active">
+      <div class="card">
+        <div class="rank-row">
+          <span id="rank-label">Rank: Intern Crew</span>
+          <span id="tap-power-label">+1 / tap</span>
+        </div>
+        <div class="progress"><div id="rank-bar"></div></div>
 
-      <div class="actions">
-        <button class="secondary" id="refresh-btn" disabled>بررسی مجدد موجودی</button>
-        <button class="primary" id="withdraw-btn" disabled>ثبت درخواست برداشت</button>
+        <div class="tap-stage">
+          <button class="tap-ring" id="tap-btn" aria-label="Tap to earn">
+            <img src="https://yazdanivip12.github.io/Meow-Company/IMG_20261227_234854_160.jpg" alt="Tap Meow" />
+          </button>
+          <div class="energy-bar">
+            <span>Energy</span>
+            <span id="energy-text">1000 / 1000</span>
+          </div>
+          <div class="progress" style="width: 100%;">
+            <div id="energy-bar"></div>
+          </div>
+        </div>
       </div>
+    </section>
 
-      <div class="log" id="status-log"></div>
-      <div>Jetton: <code>EQCIivl3ugME2kT3msKVIivwlLPOKBj_NDaooLMNeR_EeoXo</code></div>
-    </div>
+    <!-- UPGRADES TAB -->
+    <section id="tab-upgrades" class="tab-pane">
+      <div class="card">
+        <h3 style="margin: 0 0 10px; font-size: 1rem;">Executive Departments</h3>
+        <div class="dept-list" id="dept-list"></div>
+      </div>
+    </section>
+
+    <!-- QUESTS TAB -->
+    <section id="tab-quests" class="tab-pane">
+      <div class="card">
+        <h3 style="margin: 0 0 10px; font-size: 1rem;">Company Quests</h3>
+        <div class="dept-list">
+          <div class="dept">
+            <div>
+              <h4>Connect TON Wallet</h4>
+              <p>Reward: +500 pts</p>
+            </div>
+            <button class="btn btn-cyan" id="quest-wallet-btn" disabled>Pending</button>
+          </div>
+          <div class="dept">
+            <div>
+              <h4>Reach 250 Company Pts</h4>
+              <p>Reward: +250 pts</p>
+            </div>
+            <button class="btn btn-gold" id="quest-tap-btn" disabled>Claim</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VAULT TAB -->
+    <section id="tab-vault" class="tab-pane">
+      <div class="card">
+        <h3 style="margin: 0 0 8px; font-size: 1rem;">Token-Gated Payout Vault</h3>
+        <div id="vault-status" class="status-box">
+          Connect your TON wallet to verify at least <strong>5,000 $MEOW</strong> hold required for withdrawal.
+        </div>
+        <div class="actions-row">
+          <button class="btn btn-cyan" id="refresh-btn" disabled>Recheck $MEOW</button>
+          <button class="btn btn-gold" id="withdraw-btn" disabled>Request Payout</button>
+        </div>
+        <div class="log" id="vault-log"></div>
+        <div style="margin-top: 8px;">
+          <div>Jetton: <code>EQCIivl3ugME2kT3msKVIivwlLPOKBj_NDaooLMNeR_EeoXo</code></div>
+          <div>Treasury: <code>UQCSXoE_j25u6t2xnB4KFhyoEFS-71-CevTJ5H2V2m06QpML</code></div>
+        </div>
+      </div>
+    </section>
   </div>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="office">Office</button>
+    <button class="nav-btn" data-tab="upgrades">Upgrades</button>
+    <button class="nav-btn" data-tab="quests">Quests</button>
+    <button class="nav-btn" data-tab="vault">Vault</button>
+  </nav>
 
   <script>
     const CONFIG = {
@@ -242,152 +358,266 @@
       requiredMeowHold: 5000
     };
 
+    const DEPARTMENTS = [
+      { id: "woof_desk", name: "Woof PR Desk", desc: "Viral feline hype & tap boost", baseCost: 120, tapBonus: 1, pphBonus: 40 },
+      { id: "victor_ops", name: "Victor Ops Hub", desc: "Automated corporate workflows", baseCost: 350, tapBonus: 2, pphBonus: 140 },
+      { id: "meow_labs", name: "Meow Quant Labs", desc: "Tokenomics & treasury analytics", baseCost: 900, tapBonus: 4, pphBonus: 380 }
+    ];
+
+    const RANKS = [
+      { name: "Intern Crew", min: 0 },
+      { name: "Team Lead", min: 1000 },
+      { name: "VP of Meow", min: 5000 },
+      { name: "Victor Board", min: 20000 }
+    ];
+
     const tg = window.Telegram?.WebApp;
-    if (tg) {
-      tg.ready();
-      tg.expand();
-    }
+    if (tg) { tg.ready(); tg.expand(); }
 
     const tonConnectUI = new TONCONNECT_UI.TonConnectUI({
       manifestUrl: CONFIG.manifestUrl,
       buttonRootId: "ton-connect-button"
     });
 
-    const scoreEl = document.getElementById("score");
-    const balanceEl = document.getElementById("meow-balance");
-    const holdStatusEl = document.getElementById("hold-status");
-    const refreshBtn = document.getElementById("refresh-btn");
-    const withdrawBtn = document.getElementById("withdraw-btn");
-    const logEl = document.getElementById("status-log");
-    const tapBtn = document.getElementById("tap-btn");
+    const state = {
+      points: Number(localStorage.getItem("mc_points") || "0"),
+      energy: Number(localStorage.getItem("mc_energy") || "1000"),
+      maxEnergy: 1000,
+      levels: JSON.parse(localStorage.getItem("mc_levels") || "{}"),
+      questWalletClaimed: localStorage.getItem("mc_q_wallet") === "1",
+      questTapClaimed: localStorage.getItem("mc_q_tap") === "1",
+      walletAddress: null,
+      meowBalance: 0,
+      eligible: false
+    };
 
-    let score = Number(localStorage.getItem("meow_score") || "0");
-    let currentWalletAddress = null;
-    let currentMeowBalance = 0;
-    let isEligible = false;
-
-    scoreEl.textContent = score.toLocaleString("fa-IR");
-
-    tapBtn.addEventListener("click", () => {
-      score += 1;
-      localStorage.setItem("meow_score", String(score));
-      scoreEl.textContent = score.toLocaleString("fa-IR");
-    });
-
-    function setLog(msg) {
-      logEl.textContent = msg;
+    function getTapPower() {
+      let bonus = 1;
+      for (const d of DEPARTMENTS) {
+        bonus += (state.levels[d.id] || 0) * d.tapBonus;
+      }
+      return bonus;
     }
 
-    function updateHoldUI() {
-      if (!currentWalletAddress) {
-        isEligible = false;
-        balanceEl.textContent = "—";
+    function getProfitPerHour() {
+      let pph = 0;
+      for (const d of DEPARTMENTS) {
+        pph += (state.levels[d.id] || 0) * d.pphBonus;
+      }
+      return pph;
+    }
+
+    function getDeptCost(dept) {
+      const lvl = state.levels[dept.id] || 0;
+      return Math.round(dept.baseCost * Math.pow(1.65, lvl));
+    }
+
+    function saveState() {
+      localStorage.setItem("mc_points", String(state.points));
+      localStorage.setItem("mc_energy", String(state.energy));
+      localStorage.setItem("mc_levels", JSON.stringify(state.levels));
+      localStorage.setItem("mc_q_wallet", state.questWalletClaimed ? "1" : "0");
+      localStorage.setItem("mc_q_tap", state.questTapClaimed ? "1" : "0");
+    }
+
+    function renderAll() {
+      const pph = getProfitPerHour();
+      const tapPower = getTapPower();
+
+      document.getElementById("kpi-points").textContent = Math.floor(state.points).toLocaleString("en-US");
+      document.getElementById("kpi-pph").textContent = `+${pph.toLocaleString("en-US")}`;
+      document.getElementById("kpi-meow").textContent = state.walletAddress
+        ? state.meowBalance.toLocaleString("en-US", { maximumFractionDigits: 1 })
+        : "—";
+
+      document.getElementById("tap-power-label").textContent = `+${tapPower} / tap`;
+      document.getElementById("energy-text").textContent = `${Math.floor(state.energy)} / ${state.maxEnergy}`;
+      document.getElementById("energy-bar").style.width = `${(state.energy / state.maxEnergy) * 100}%`;
+
+      let currentRank = RANKS[0];
+      let nextRank = RANKS[RANKS.length - 1];
+      for (let i = 0; i < RANKS.length; i++) {
+        if (state.points >= RANKS[i].min) {
+          currentRank = RANKS[i];
+          nextRank = RANKS[i + 1] || RANKS[i];
+        }
+      }
+      document.getElementById("rank-label").textContent = `Rank: ${currentRank.name}`;
+      const pct = nextRank.min === currentRank.min
+        ? 100
+        : Math.min(100, Math.round(((state.points - currentRank.min) / (nextRank.min - currentRank.min)) * 100));
+      document.getElementById("rank-bar").style.width = `${pct}%`;
+
+      const deptList = document.getElementById("dept-list");
+      deptList.innerHTML = "";
+      for (const d of DEPARTMENTS) {
+        const lvl = state.levels[d.id] || 0;
+        const cost = getDeptCost(d);
+        const row = document.createElement("div");
+        row.className = "dept";
+        row.innerHTML = `
+          <div>
+            <h4>${d.name} <span style="color:var(--gold)">Lv.${lvl}</span></h4>
+            <p>${d.desc} • +${d.pphBonus}/hr</p>
+          </div>
+          <button class="btn btn-gold" ${state.points < cost ? "disabled" : ""}>${cost} pts</button>
+        `;
+        row.querySelector("button").addEventListener("click", () => {
+          if (state.points < cost) return;
+          state.points -= cost;
+          state.levels[d.id] = lvl + 1;
+          saveState();
+          renderAll();
+        });
+        deptList.appendChild(row);
+      }
+
+      const qWallet = document.getElementById("quest-wallet-btn");
+      if (state.questWalletClaimed) {
+        qWallet.textContent = "Claimed";
+        qWallet.disabled = true;
+      } else if (state.walletAddress) {
+        qWallet.textContent = "Claim";
+        qWallet.disabled = false;
+      } else {
+        qWallet.textContent = "Pending";
+        qWallet.disabled = true;
+      }
+
+      const qTap = document.getElementById("quest-tap-btn");
+      qTap.textContent = state.questTapClaimed ? "Claimed" : "Claim";
+      qTap.disabled = state.questTapClaimed || state.points < 250;
+
+      const vaultStatus = document.getElementById("vault-status");
+      const refreshBtn = document.getElementById("refresh-btn");
+      const withdrawBtn = document.getElementById("withdraw-btn");
+
+      if (!state.walletAddress) {
+        state.eligible = false;
         refreshBtn.disabled = true;
         withdrawBtn.disabled = true;
-        holdStatusEl.className = "badge";
-        holdStatusEl.innerHTML =
-          "ابتدا کیف‌پول TON خود را متصل کنید تا موجودی <strong>$MEOW</strong> بررسی شود.";
-        return;
-      }
-
-      refreshBtn.disabled = false;
-      balanceEl.textContent = currentMeowBalance.toLocaleString("fa-IR", {
-        maximumFractionDigits: 2
-      });
-
-      if (currentMeowBalance >= CONFIG.requiredMeowHold) {
-        isEligible = true;
-        withdrawBtn.disabled = false;
-        holdStatusEl.className = "badge ok";
-        holdStatusEl.innerHTML =
-          `شرط نگهداری برقرار است (${CONFIG.requiredMeowHold.toLocaleString("fa-IR")} $MEOW). امکان برداشت فعال شد.`;
+        vaultStatus.className = "status-box";
+        vaultStatus.innerHTML = "Connect your TON wallet to verify at least <strong>5,000 $MEOW</strong> hold required for withdrawal.";
       } else {
-        isEligible = false;
-        withdrawBtn.disabled = true;
-        const missing = (CONFIG.requiredMeowHold - currentMeowBalance).toLocaleString("fa-IR", {
-          maximumFractionDigits: 2
-        });
-        holdStatusEl.className = "badge warn";
-        holdStatusEl.innerHTML =
-          `برای برداشت باید حداقل <strong>${CONFIG.requiredMeowHold.toLocaleString("fa-IR")} $MEOW</strong> در ولت داشته باشید (کمبود: ${missing} $MEOW).`;
+        refreshBtn.disabled = false;
+        if (state.meowBalance >= CONFIG.requiredMeowHold) {
+          state.eligible = true;
+          withdrawBtn.disabled = false;
+          vaultStatus.className = "status-box ok";
+          vaultStatus.innerHTML = `Hold requirement met (${state.meowBalance.toLocaleString("en-US", { maximumFractionDigits: 2 })} $MEOW). Payout unlocked with zero TON fee.`;
+        } else {
+          state.eligible = false;
+          withdrawBtn.disabled = true;
+          const missing = (CONFIG.requiredMeowHold - state.meowBalance).toLocaleString("en-US", { maximumFractionDigits: 2 });
+          vaultStatus.className = "status-box warn";
+          vaultStatus.innerHTML = `Hold at least <strong>5,000 $MEOW</strong> in your wallet to withdraw (missing: ${missing} $MEOW).`;
+        }
       }
     }
 
-    async function fetchMeowBalance(walletAddress) {
-      setLog("در حال استعلام موجودی $MEOW از شبکه TON...");
-      try {
-        const url =
-          `https://tonapi.io/v2/accounts/${encodeURIComponent(walletAddress)}/jettons/${encodeURIComponent(CONFIG.jettonMaster)}`;
-        const res = await fetch(url);
+    document.getElementById("tap-btn").addEventListener("click", () => {
+      const power = getTapPower();
+      if (state.energy < power) return;
+      state.energy -= power;
+      state.points += power;
+      saveState();
+      renderAll();
+    });
 
+    setInterval(() => {
+      if (state.energy < state.maxEnergy) {
+        state.energy = Math.min(state.maxEnergy, state.energy + 2);
+      }
+      const pph = getProfitPerHour();
+      if (pph > 0) {
+        state.points += pph / 3600;
+      }
+      saveState();
+      renderAll();
+    }, 1000);
+
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".tab-pane").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(`tab-${btn.dataset.tab}`).classList.add("active");
+      });
+    });
+
+    document.getElementById("quest-wallet-btn").addEventListener("click", () => {
+      if (!state.walletAddress || state.questWalletClaimed) return;
+      state.questWalletClaimed = true;
+      state.points += 500;
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById("quest-tap-btn").addEventListener("click", () => {
+      if (state.questTapClaimed || state.points < 250) return;
+      state.questTapClaimed = true;
+      state.points += 250;
+      saveState();
+      renderAll();
+    });
+
+    async function checkMeowHold(address) {
+      const log = document.getElementById("vault-log");
+      log.textContent = "Checking on-chain $MEOW balance via TonAPI...";
+      try {
+        const url = `https://tonapi.io/v2/accounts/${encodeURIComponent(address)}/jettons/${encodeURIComponent(CONFIG.jettonMaster)}`;
+        const res = await fetch(url);
         if (res.status === 404) {
-          currentMeowBalance = 0;
-          updateHoldUI();
-          setLog("در این کیف‌پول هیچ موجودی $MEOW ثبت نشده است.");
+          state.meowBalance = 0;
+          renderAll();
+          log.textContent = "No $MEOW jetton balance found in this wallet.";
           return;
         }
-
-        if (!res.ok) {
-          throw new Error("خطا در دریافت اطلاعات از TonAPI");
-        }
-
+        if (!res.ok) throw new Error("TonAPI error");
         const data = await res.json();
         const decimals = Number(data?.jetton?.decimals ?? 9);
-        const rawBalance = BigInt(data?.balance ?? "0");
-        currentMeowBalance = Number(rawBalance) / Math.pow(10, decimals);
-
-        updateHoldUI();
-        setLog("موجودی با موفقیت به‌روزرسانی شد.");
-      } catch (err) {
-        console.error(err);
-        isEligible = false;
-        withdrawBtn.disabled = true;
-        setLog("خطا در بررسی موجودی؛ چند لحظه بعد دوباره تلاش کنید.");
+        state.meowBalance = Number(BigInt(data?.balance ?? "0")) / Math.pow(10, decimals);
+        renderAll();
+        log.textContent = "Balance synced.";
+      } catch (e) {
+        log.textContent = "Could not verify balance right now. Try again.";
       }
     }
 
     tonConnectUI.onStatusChange((wallet) => {
       if (wallet?.account?.address) {
-        currentWalletAddress = wallet.account.address;
-        fetchMeowBalance(currentWalletAddress);
+        state.walletAddress = wallet.account.address;
+        checkMeowHold(state.walletAddress);
       } else {
-        currentWalletAddress = null;
-        currentMeowBalance = 0;
-        updateHoldUI();
-        setLog("کیف‌پول قطع شد.");
+        state.walletAddress = null;
+        state.meowBalance = 0;
+        renderAll();
       }
     });
 
-    refreshBtn.addEventListener("click", () => {
-      if (currentWalletAddress) {
-        fetchMeowBalance(currentWalletAddress);
-      }
+    document.getElementById("refresh-btn").addEventListener("click", () => {
+      if (state.walletAddress) checkMeowHold(state.walletAddress);
     });
 
-    withdrawBtn.addEventListener("click", async () => {
-      if (!currentWalletAddress || !isEligible) return;
-      if (score <= 0) {
-        setLog("ابتدا امتیازی برای برداشت جمع کنید.");
-        return;
-      }
-
-      // بدون هیچ تراکنش 0.05 TON؛ فقط ثبت درخواست برای بررسی سمت سرور/ربات
+    document.getElementById("withdraw-btn").addEventListener("click", () => {
+      if (!state.walletAddress || !state.eligible) return;
       const payload = {
         action: "withdraw_request",
-        wallet: currentWalletAddress,
+        wallet: state.walletAddress,
         jettonMaster: CONFIG.jettonMaster,
         requiredHold: CONFIG.requiredMeowHold,
-        balanceAtCheck: currentMeowBalance,
-        score
+        balanceAtCheck: state.meowBalance,
+        points: Math.floor(state.points)
       };
-
       if (tg?.sendData) {
         tg.sendData(JSON.stringify(payload));
-        setLog("درخواست برداشت برای ربات ارسال شد.");
+        document.getElementById("vault-log").textContent = "Payout request sent to Telegram bot.";
       } else {
-        setLog("درخواست برداشت آماده شد (در محیط تلگرام مستقیماً برای ربات ارسال می‌شود).");
+        document.getElementById("vault-log").textContent = "Payout request prepared (open inside Telegram to submit).";
       }
     });
+
+    renderAll();
   </script>
 </body>
 </html>
