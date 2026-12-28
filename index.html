@@ -23,7 +23,7 @@
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 84px;
+      padding-bottom: 86px;
     }
     .app { max-width: 520px; margin: 0 auto; padding: 14px; }
     .card {
@@ -34,7 +34,17 @@
       margin-bottom: 12px;
     }
     .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .muted { color: var(--muted); font-size: 12px; line-height: 1.45; }
+    .brand-row { display: flex; align-items: center; gap: 10px; }
+    .mini-coin {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      object-fit: cover;
+      border: 2px solid #bae6fd;
+      background: #f8fafc;
+      flex-shrink: 0;
+    }
+    .muted { color: var(--muted); font-size: 12px; line-height: 1.5; }
     .pill {
       background: var(--surface-2);
       border: 1px solid var(--border);
@@ -42,6 +52,7 @@
       border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
+      text-align: center;
     }
     .btn {
       width: 100%;
@@ -70,47 +81,79 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 14px 10px;
+      padding: 16px 10px;
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 16px;
       margin: 10px 0;
     }
-    .coin-stage img {
+    .coin-stage img.hero-coin {
+      width: 152px;
+      height: 152px;
+      object-fit: contain;
+      border-radius: 999px;
+      filter: drop-shadow(0 10px 18px rgba(14, 165, 233, 0.22));
+    }
+    .claim-bar-wrap {
+      margin: 10px 0 6px;
+      background: linear-gradient(90deg, #0284c7, #38bdf8, #0284c7);
+      border-radius: 999px;
+      padding: 12px 16px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 17px;
+      box-shadow: 0 8px 20px rgba(14, 165, 233, 0.28);
+      position: relative;
+      overflow: hidden;
+    }
+    .claim-bar-wrap.has-bg {
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      text-shadow: 0 1px 8px rgba(2, 132, 199, 0.9);
+    }
+    .progress-track {
       width: 100%;
-      max-height: 240px;
-      object-fit: cover;
-      object-position: center 44%;
-      border-radius: 14px;
-      border: 1px solid var(--border);
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0 6px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0284c7, #38bdf8);
+      transition: width 0.25s ease;
     }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .lvl-card {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 11px;
-    }
-    .lvl-card.active {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-    }
     .grid-7 { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 10px; }
     .day-box {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 7px 3px;
-      text-align: center;
-      font-size: 11px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 10px; padding: 7px 3px; text-align: center; font-size: 11px;
     }
     .day-box.done { border-color: var(--ok); background: rgba(22, 163, 74, 0.12); }
     .day-box.current { border-color: var(--accent); font-weight: 800; }
-    .task-item {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 11px; border-radius: 12px; background: var(--surface-2);
-      border: 1px solid var(--border); margin-bottom: 8px;
+    .lvl-card {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 14px; padding: 11px;
     }
+    .lvl-card.active { border-color: var(--accent); background: var(--accent-soft); }
+    .task-item, .hist-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 10px 12px; border-radius: 12px; background: var(--surface-2);
+      border: 1px solid var(--border); margin-bottom: 8px; font-size: 12px;
+    }
+    .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
+    .seg button {
+      padding: 9px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--muted); font-weight: 700; cursor: pointer;
+    }
+    .seg button.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
     .nav {
@@ -135,20 +178,47 @@
       background: #0f172a; color: #fff; padding: 9px 14px; border-radius: 10px;
       font-size: 12px; display: none; z-index: 999;
     }
+    .ad-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.72);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 1000;
+    }
+    .ad-backdrop.open { display: flex; }
+    .ad-modal {
+      width: 100%; max-width: 380px; background: #fff; color: var(--text);
+      border-radius: 18px; padding: 18px; border: 1px solid var(--border);
+    }
     code { word-break: break-all; font-size: 11px; }
   </style>
 </head>
 <body>
   <div id="toast" class="toast"></div>
+
+  <div id="adBackdrop" class="ad-backdrop" role="dialog" aria-modal="true">
+    <div class="ad-modal">
+      <div class="row" style="margin-bottom:8px">
+        <strong>Sponsored Ad</strong>
+        <span class="pill" id="adTimerPill">3s</span>
+      </div>
+      <div class="muted" id="adPlacementText" style="margin-bottom:12px">
+        Watch partner ad to verify and credit your $MEOW reward.
+      </div>
+      <button class="btn" id="adConfirmBtn" type="button" disabled>Please wait...</button>
+    </div>
+  </div>
+
   <div class="app">
+    <!-- Header with small coin icon top-left -->
     <div class="card row">
-      <div>
-        <div style="font-weight:800;font-size:16px">Meow Company</div>
-        <div class="muted" id="walletHeaderSub">TON network • Wallet disconnected</div>
+      <div class="brand-row">
+        <img id="miniCoinImg" class="mini-coin" alt="MEOW" />
+        <div>
+          <div style="font-weight:800;font-size:15px">Meow Company</div>
+          <div class="muted" id="walletHeaderSub">TON network • Disconnected</div>
+        </div>
       </div>
       <div class="row">
-        <button class="btn-ghost" id="connectWalletBtn" type="button">Connect Wallet</button>
-        <span class="pill" id="headerLevel">Level 0</span>
+        <button class="btn-ghost" id="connectWalletBtn" type="button">Connect</button>
+        <span class="pill" id="headerLevel">Lv 0</span>
       </div>
     </div>
 
@@ -172,25 +242,47 @@
         </div>
 
         <div class="coin-stage">
-          <img
-            id="meowCoinImg"
-            src="./assets/meow-coin.jpg"
-            alt="Meow Company Coin"
-            onerror="this.style.display='none'; document.getElementById('coinFallbackSvg').style.display='block';"
-          />
-          <svg id="coinFallbackSvg" style="display:none" width="118" height="118" viewBox="0 0 120 120" aria-label="MEOW coin">
-            <circle cx="60" cy="60" r="54" fill="#0ea5e9" stroke="#e0f2fe" stroke-width="5" />
-            <circle cx="60" cy="60" r="43" fill="#f8fafc" />
+          <img id="heroCoinImg" class="hero-coin" alt="MEOW Coin" />
+          <svg id="coinFallbackSvg" style="display:none" width="122" height="122" viewBox="0 0 120 120" aria-label="MEOW coin">
+            <defs>
+              <linearGradient id="meowGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#38bdf8" />
+                <stop offset="100%" stop-color="#0284c7" />
+              </linearGradient>
+            </defs>
+            <circle cx="60" cy="60" r="54" fill="url(#meowGrad)" stroke="#e0f2fe" stroke-width="5" />
+            <circle cx="60" cy="60" r="42" fill="#f8fafc" />
             <text x="60" y="66" text-anchor="middle" font-size="18" font-weight="800" fill="#0f172a">MEOW</text>
           </svg>
           <div class="muted" style="margin-top:8px" id="shiftStatusText">Connect wallet to auto-start mining at Level 0.</div>
         </div>
 
+        <!-- Dynamic blue bar without baked-in numbers -->
+        <div class="claim-bar-wrap" id="claimBarWrap">
+          <span>✦</span>
+          <span id="dynamicShiftGain">+0 MEOW</span>
+          <span>✦</span>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="levelProgressFill"></div>
+        </div>
+        <div class="row muted" style="margin-bottom:10px">
+          <span id="nextLevelHint">Connect wallet to start.</span>
+          <span id="levelProgressPct">0%</span>
+        </div>
+
         <div class="grid-2">
           <button class="btn" id="startShiftBtn" type="button">Start 24h Shift</button>
-          <button class="btn" id="claimShiftBtn" type="button">Claim Shift</button>
+          <button class="btn" id="claimShiftBtn" type="button">Ad + Claim Shift</button>
         </div>
-        <div class="muted" style="margin-top:8px" id="nextLevelHint"></div>
+      </div>
+
+      <div class="card">
+        <div style="font-weight:800;margin-bottom:4px">Pool &amp; Mining Note</div>
+        <div class="muted" id="minePoolNote">
+          Active profile: 20 TON LP (1.5 TON/day global cap). Connecting a wallet starts 24h mining at Level 0; holding 5,000+ $MEOW unlocks withdrawals.
+        </div>
       </div>
     </section>
 
@@ -203,9 +295,6 @@
             <div style="font-weight:800;font-size:20px" id="marketHoldingText">0</div>
           </div>
           <span class="pill" id="marketLevelBadge">Lv 0</span>
-        </div>
-        <div class="muted" style="margin:6px 0">
-          Connected wallets start at Level 0 and scale up to Level 1,000 as $MEOW holding increases.
         </div>
         <div class="row" style="margin-top:8px">
           <input id="holdInput" type="number" min="0" max="10000000" placeholder="Set holding e.g. 25000" />
@@ -237,11 +326,11 @@
           <span class="pill" id="streakText">Day 1 / 7</span>
         </div>
         <div class="grid-7" id="dailyGrid"></div>
-        <button class="btn" id="claimDailyBtn" type="button" style="margin-top:10px">Claim Daily Quest</button>
+        <button class="btn" id="claimDailyBtn" type="button" style="margin-top:10px">Ad + Claim Daily Quest</button>
       </div>
 
       <div class="card">
-        <div style="font-weight:800;margin-bottom:8px">Tasks</div>
+        <div style="font-weight:800;margin-bottom:8px">Tasks &amp; Ads</div>
         <div id="tasksContainer"></div>
       </div>
     </section>
@@ -250,12 +339,17 @@
     <section id="tab-friends" class="tab-panel">
       <div class="card">
         <div style="font-weight:800">Referrals</div>
-        <div class="muted" style="margin:4px 0 10px">Earn +10% shift bonus from active friends.</div>
-        <div class="row" style="margin-bottom:10px">
-          <span class="muted">Total referrals</span>
-          <strong id="refCountText">0</strong>
+        <div class="muted" style="margin:4px 0 10px">
+          Reward rule: A friend counts as <strong>Valid</strong> only after connecting a TON wallet and completing at least one 24h shift (+150 $MEOW once + 10% mining share).
         </div>
-        <button class="btn" id="copyRefBtn" type="button">Copy Invite Link</button>
+        <div class="grid-2" style="margin-bottom:10px">
+          <div class="lvl-card"><div class="muted">Total Invited</div><strong id="refTotalText">0</strong></div>
+          <div class="lvl-card"><div class="muted">Valid (Shift Done)</div><strong id="refValidText">0</strong></div>
+        </div>
+        <div class="grid-2">
+          <button class="btn" id="copyRefBtn" type="button">Copy Invite Link</button>
+          <button class="btn-ghost" id="simVerifyRefBtn" type="button">Verify 1 Pending</button>
+        </div>
       </div>
     </section>
 
@@ -273,18 +367,25 @@
       </div>
 
       <div class="card">
-        <div class="row" style="margin-bottom:6px">
-          <div style="font-weight:800">Wallet &amp; Daily Withdraw</div>
+        <div class="row" style="margin-bottom:8px">
+          <div style="font-weight:800">Wallet &amp; Payout</div>
           <button class="btn-ghost" id="lpToggleBtn" type="button">Pool: 20 TON</button>
         </div>
-        <div class="muted">
-          Status: <strong id="walletConnStatus">Disconnected</strong><br/>
+        <input id="withdrawInput" type="number" min="1" placeholder="Amount in $MEOW (min hold 5,000)" />
+        <button class="btn" id="withdrawBtn" type="button" style="margin-top:8px">Withdraw</button>
+        <div class="muted" id="withdrawInfo" style="margin-top:8px"></div>
+        <div class="muted" style="margin-top:6px">
           Jetton: <code>EQCIivl3ugME2kT3msKVIivwlLPOKBj_NDaooLMNeR_EeoXo</code><br/>
           Treasury: <code>UQCSXoE_j25u6t2xnB4KFhyoEFS-71-CevTJ5H2V2m06QpML</code>
         </div>
-        <input id="withdrawInput" type="number" min="1" placeholder="Amount in $MEOW (min hold 5,000)" style="margin-top:10px" />
-        <button class="btn" id="withdrawBtn" type="button" style="margin-top:8px">Request Payout</button>
-        <div class="muted" id="withdrawStatus" style="margin-top:8px"></div>
+      </div>
+
+      <div class="card">
+        <div class="seg">
+          <button type="button" id="histWithdrawTab" class="active">Withdraw History</button>
+          <button type="button" id="histEarnTab">Earn History</button>
+        </div>
+        <div id="historyList"></div>
       </div>
     </section>
   </div>
@@ -301,7 +402,11 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = "meow_company_lv0_v1";
+      // Change to "./assets/..." if you placed the images inside an assets folder
+      const COIN_IMG = "./1798460812794.png";
+      const BAR_IMG  = "./1798461037929.png";
+
+      const STORAGE_KEY = "meow_company_v7";
       const JETTON = "EQCIivl3ugME2kT3msKVIivwlLPOKBj_NDaooLMNeR_EeoXo";
       const CHART_URL = `https://www.geckoterminal.com/ton/tokens/${JETTON}`;
       const MAX_LEVEL = 1000;
@@ -310,15 +415,16 @@
       const SHIFT_MS = 24 * 60 * 60 * 1000;
       const DAILY_QUESTS = [150, 220, 320, 450, 650, 900, 1500];
       const TASKS = [
-        { id: "ch", title: "Join Meow Company Channel", reward: 400 },
-        { id: "ad", title: "Watch Sponsored Partner Ad", reward: 250 },
-        { id: "lp", title: "Check $MEOW Pool on STON.fi", reward: 500 }
+        { id: "ch", title: "Join Meow Company Channel", reward: 400, ad: true },
+        { id: "ad", title: "Watch Rewarded Partner Ad", reward: 250, ad: true },
+        { id: "lp", title: "Check $MEOW Pool on STON.fi", reward: 500, ad: false }
       ];
 
       let livePriceTon = 0.000025;
       let livePriceUsd = null;
       let priceSource = "Ref Pool Price";
       let levelPage = 0;
+      let historyTab = "withdraw";
 
       const defaultState = {
         walletConnected: false,
@@ -332,22 +438,19 @@
         dayKey: new Date().toISOString().slice(0, 10),
         questIdx: 0,
         questDayKey: null,
-        refs: 0,
-        tasksDone: {}
+        refsTotal: 0,
+        refsValid: 0,
+        tasksDone: {},
+        withdrawHistory: [],
+        earnHistory: []
       };
 
       let state = loadState();
-
       function loadState() {
-        try {
-          return { ...defaultState, ...(JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}) };
-        } catch (_) {
-          return { ...defaultState };
-        }
+        try { return { ...defaultState, ...(JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}) }; }
+        catch (_) { return { ...defaultState }; }
       }
-      function saveState() {
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
-      }
+      function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {} }
       function toast(msg) {
         const el = document.getElementById("toast");
         el.textContent = msg;
@@ -355,16 +458,65 @@
         clearTimeout(toast._t);
         toast._t = setTimeout(() => { el.style.display = "none"; }, 2400);
       }
+      function pushEarn(source, amount) {
+        state.earnHistory.unshift({ source, amount, time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) });
+        state.earnHistory = state.earnHistory.slice(0, 30);
+      }
 
-      // Level 0 when disconnected or holding below Lv 1 threshold
+      function applyMediaAssets() {
+        const mini = document.getElementById("miniCoinImg");
+        const hero = document.getElementById("heroCoinImg");
+        const fallback = document.getElementById("coinFallbackSvg");
+        const bar = document.getElementById("claimBarWrap");
+
+        if (mini) {
+          mini.src = COIN_IMG;
+          mini.onerror = () => { mini.style.display = "none"; };
+        }
+        if (hero) {
+          hero.src = COIN_IMG;
+          hero.onerror = () => {
+            hero.style.display = "none";
+            if (fallback) fallback.style.display = "block";
+          };
+        }
+        if (bar) {
+          const probe = new Image();
+          probe.onload = () => {
+            bar.style.backgroundImage = `url("${BAR_IMG}")`;
+            bar.classList.add("has-bg");
+          };
+          probe.src = BAR_IMG;
+        }
+      }
+
+      function playAd(placement) {
+        return new Promise((resolve) => {
+          const backdrop = document.getElementById("adBackdrop");
+          const btn = document.getElementById("adConfirmBtn");
+          const pill = document.getElementById("adTimerPill");
+          document.getElementById("adPlacementText").textContent = `Reward verification for: ${placement}`;
+          let sec = 3;
+          btn.disabled = true;
+          btn.textContent = `Wait ${sec}s...`;
+          pill.textContent = `${sec}s`;
+          backdrop.classList.add("open");
+          const iv = setInterval(() => {
+            sec -= 1;
+            if (sec > 0) { btn.textContent = `Wait ${sec}s...`; pill.textContent = `${sec}s`; }
+            else { clearInterval(iv); pill.textContent = "DONE"; btn.disabled = false; btn.textContent = "Verify & Claim"; }
+          }, 1000);
+          btn.onclick = () => { clearInterval(iv); backdrop.classList.remove("open"); resolve(true); };
+        });
+      }
+
       function holdForLevel(lv) {
         if (lv <= 0) return 0;
         if (lv === 1) return 1;
         return Math.round(500 * Math.pow(lv - 1, 1.38));
       }
       function getLevelFromHolding(holding) {
-        if (!state.walletConnected) return 0;
-        if (holding < holdForLevel(1)) return 0;
+        if (!state.walletConnected || holding < holdForLevel(1)) return 0;
         let lv = 1;
         for (let i = 2; i <= MAX_LEVEL; i++) {
           if (holding >= holdForLevel(i)) lv = i;
@@ -374,55 +526,29 @@
       }
       function dailyRewardForLevel(lv) {
         if (!state.walletConnected) return 0;
-        if (lv === 0) return 80; // Starter Level 0 mining rate
-        return Math.round(120 * Math.pow(lv, 0.85));
+        return lv === 0 ? 80 : Math.round(120 * Math.pow(lv, 0.85));
       }
       function getTierDailyCap(lv) {
         const base = state.lpProfile === 50 ? 2500 : 1200;
         return Math.round(base * (1 + lv / 250));
       }
-      function getGlobalTonCap() {
-        return state.lpProfile === 50 ? 3.75 : 1.5;
-      }
-
-      function onWalletConnected(address) {
-        state.walletConnected = true;
-        state.walletAddress = address || "UQCSXoE...06QpML";
-        if (!state.shiftStartMs) {
-          state.shiftStartMs = Date.now(); // Auto-start mining at Level 0
-        }
-        saveState();
-        render();
-        toast("Wallet connected • Mining started at Level 0");
-      }
+      function getGlobalTonCap() { return state.lpProfile === 50 ? 3.75 : 1.5; }
 
       function resetDay() {
         const today = new Date().toISOString().slice(0, 10);
-        if (state.dayKey !== today) {
-          state.dayKey = today;
-          state.withdrawnToday = 0;
-          state.globalTonToday = 0;
-        }
+        if (state.dayKey !== today) { state.dayKey = today; state.withdrawnToday = 0; state.globalTonToday = 0; }
       }
-
       function openChart() {
-        try {
-          if (window.Telegram?.WebApp?.openLink) return window.Telegram.WebApp.openLink(CHART_URL);
-        } catch (_) {}
+        try { if (window.Telegram?.WebApp?.openLink) return window.Telegram.WebApp.openLink(CHART_URL); } catch (_) {}
         window.open(CHART_URL, "_blank", "noopener,noreferrer");
       }
-
       async function fetchPrice() {
         try {
           const r = await fetch(`https://api.ston.fi/v1/assets/${JETTON}`);
           if (!r.ok) return;
           const d = await r.json();
           const usd = parseFloat(d?.asset?.dex_usd_price || "0");
-          if (usd > 0) {
-            livePriceUsd = usd;
-            priceSource = "Live • STON.fi";
-            render();
-          }
+          if (usd > 0) { livePriceUsd = usd; priceSource = "Live • STON.fi"; render(); }
         } catch (_) {}
       }
 
@@ -437,12 +563,20 @@
           const rew = lv === 0 ? 80 : dailyRewardForLevel(lv);
           const div = document.createElement("div");
           div.className = "lvl-card" + (lv === currentLv ? " active" : "");
-          div.innerHTML = `
-            <div class="row"><strong>Lv ${lv}</strong><span class="muted">${rew}/d</span></div>
-            <div class="muted" style="margin-top:4px">Hold: ${req.toLocaleString()}</div>
-          `;
+          div.innerHTML = `<div class="row"><strong>Lv ${lv}</strong><span class="muted">${rew}/d</span></div><div class="muted" style="margin-top:4px">Hold: ${req.toLocaleString()}</div>`;
           grid.appendChild(div);
         }
+      }
+
+      function renderHistory() {
+        const box = document.getElementById("historyList");
+        const list = historyTab === "withdraw" ? state.withdrawHistory : state.earnHistory;
+        if (!list.length) { box.innerHTML = `<div class="muted">No ${historyTab} records yet.</div>`; return; }
+        box.innerHTML = list.map((item) => (
+          historyTab === "withdraw"
+            ? `<div class="hist-item"><div><strong>${item.amount.toLocaleString()} $MEOW</strong><div class="muted">${item.time}</div></div><span class="pill">${item.status}</span></div>`
+            : `<div class="hist-item"><div><strong>+${item.amount.toLocaleString()} $MEOW</strong><div class="muted">${item.source}</div></div><span class="muted">${item.time}</span></div>`
+        )).join("");
       }
 
       function render() {
@@ -451,34 +585,36 @@
         const dailyRew = dailyRewardForLevel(lv);
         const nextReq = lv < MAX_LEVEL ? holdForLevel(lv + 1) : null;
 
-        document.getElementById("connectWalletBtn").textContent = state.walletConnected ? "Wallet Connected" : "Connect Wallet";
-        document.getElementById("walletHeaderSub").textContent = state.walletConnected
-          ? `TON network • ${state.walletAddress}`
-          : "TON network • Wallet disconnected";
-        document.getElementById("walletConnStatus").textContent = state.walletConnected
-          ? `Connected (${state.walletAddress})`
-          : "Disconnected";
-
+        document.getElementById("connectWalletBtn").textContent = state.walletConnected ? "Connected" : "Connect";
+        document.getElementById("walletHeaderSub").textContent = state.walletConnected ? `TON • ${state.walletAddress}` : "TON • Disconnected";
         document.getElementById("lpToggleBtn").textContent = `Pool: ${state.lpProfile} TON`;
-        document.getElementById("headerLevel").textContent = `Level ${lv}`;
+        document.getElementById("headerLevel").textContent = `Lv ${lv}`;
         document.getElementById("mineBalanceText").textContent = `${state.balance.toLocaleString()} $MEOW`;
         document.getElementById("dailyRateText").textContent = `${dailyRew.toLocaleString()} / Day`;
-        document.getElementById("nextLevelHint").textContent = !state.walletConnected
-          ? "Connect wallet to start 24h mining at Level 0."
-          : nextReq
-            ? `Next Lv ${lv + 1}: hold ${nextReq.toLocaleString()} $MEOW`
-            : "Max Level 1,000 reached";
 
         const now = Date.now();
         const hasShift = state.walletConnected && Boolean(state.shiftStartMs);
-        const ready = hasShift && (now - state.shiftStartMs >= SHIFT_MS);
+        const elapsed = hasShift ? Math.max(0, now - state.shiftStartMs) : 0;
+        const ready = hasShift && elapsed >= SHIFT_MS;
+        const accrued = hasShift ? Math.min(dailyRew, Math.floor((elapsed / SHIFT_MS) * dailyRew)) : 0;
+
+        document.getElementById("dynamicShiftGain").textContent = `+${accrued.toLocaleString()} MEOW`;
         document.getElementById("shiftStatusText").textContent = !state.walletConnected
           ? "Connect wallet to auto-start mining at Level 0."
-          : ready
-            ? `Level ${lv} 24h shift ready to claim`
-            : `Level ${lv} mining shift active...`;
+          : ready ? `Lv ${lv} shift complete — claim now` : `Lv ${lv} mining shift active...`;
         document.getElementById("startShiftBtn").disabled = !state.walletConnected || (hasShift && !ready);
         document.getElementById("claimShiftBtn").disabled = !ready;
+
+        let pct = 0;
+        if (nextReq && state.walletConnected) {
+          const prevReq = holdForLevel(lv);
+          pct = Math.max(0, Math.min(100, Math.round(((state.holding - prevReq) / Math.max(1, nextReq - prevReq)) * 100)));
+        }
+        document.getElementById("levelProgressFill").style.width = `${pct}%`;
+        document.getElementById("levelProgressPct").textContent = `${pct}%`;
+        document.getElementById("nextLevelHint").textContent = !state.walletConnected
+          ? "Connect wallet to start."
+          : nextReq ? `Next Lv ${lv + 1}: need ${Math.max(0, nextReq - state.holding).toLocaleString()} $MEOW` : "Max Lv 1,000";
 
         const priceStr = `${livePriceTon} TON`;
         const usdStr = livePriceUsd ? `≈ $${livePriceUsd.toFixed(6)} • ${priceSource}` : priceSource;
@@ -504,9 +640,7 @@
         });
         const cdBtn = document.getElementById("claimDailyBtn");
         cdBtn.disabled = claimedDaily;
-        cdBtn.textContent = claimedDaily
-          ? "Claimed Today"
-          : `Claim Day ${state.questIdx + 1} (+${DAILY_QUESTS[state.questIdx]} $MEOW)`;
+        cdBtn.textContent = claimedDaily ? "Claimed Today" : `Ad + Claim Day ${state.questIdx + 1} (+${DAILY_QUESTS[state.questIdx]})`;
 
         const tc = document.getElementById("tasksContainer");
         tc.innerHTML = "";
@@ -514,27 +648,30 @@
           const done = Boolean(state.tasksDone[t.id]);
           const row = document.createElement("div");
           row.className = "task-item";
-          row.innerHTML = `<div><div style="font-weight:700;font-size:13px">${t.title}</div><div class="muted">+${t.reward} $MEOW</div></div>`;
+          row.innerHTML = `<div><strong>${t.title}</strong><div class="muted">+${t.reward} $MEOW ${t.ad ? "• Ad" : ""}</div></div>`;
           const btn = document.createElement("button");
           btn.className = "btn-ghost";
-          btn.textContent = done ? "Claimed" : "Claim";
+          btn.textContent = done ? "Claimed" : (t.ad ? "Ad + Claim" : "Claim");
           btn.disabled = done;
-          btn.onclick = () => {
+          btn.onclick = async () => {
+            if (t.ad) { const ok = await playAd(t.title); if (!ok) return; }
             state.tasksDone[t.id] = true;
             state.balance += t.reward;
-            saveState();
-            render();
-            toast(`+${t.reward} $MEOW`);
+            pushEarn(`Task: ${t.title}`, t.reward);
+            saveState(); render(); toast(`+${t.reward} $MEOW`);
           };
           row.appendChild(btn);
           tc.appendChild(row);
         });
 
-        document.getElementById("refCountText").textContent = String(state.refs);
+        document.getElementById("refTotalText").textContent = String(state.refsTotal);
+        document.getElementById("refValidText").textContent = String(state.refsValid);
+
         const cap = getTierDailyCap(lv);
         const rem = Math.max(0, cap - state.withdrawnToday);
-        document.getElementById("withdrawStatus").textContent =
-          `Min hold: ${MIN_HOLD.toLocaleString()} | Remaining today: ${rem.toLocaleString()} $MEOW | Pool cap: ${state.globalTonToday.toFixed(3)} / ${getGlobalTonCap()} TON`;
+        document.getElementById("withdrawInfo").textContent =
+          `Min hold: ${MIN_HOLD.toLocaleString()} $MEOW | Tier cap left: ${rem.toLocaleString()} $MEOW | Pool cap: ${state.globalTonToday.toFixed(3)} / ${getGlobalTonCap()} TON`;
+        renderHistory();
       }
 
       document.querySelectorAll(".nav button").forEach((b) => {
@@ -547,86 +684,59 @@
       });
 
       document.getElementById("connectWalletBtn").onclick = () => {
-        if (state.walletConnected) {
-          state.walletConnected = false;
-          state.walletAddress = "";
-          saveState();
-          render();
-          toast("Wallet disconnected");
-          return;
-        }
-        onWalletConnected("UQCSXoE...06QpML");
+        if (state.walletConnected) { state.walletConnected = false; state.walletAddress = ""; saveState(); render(); return toast("Disconnected"); }
+        state.walletConnected = true;
+        state.walletAddress = "UQCSXoE...06QpML";
+        if (!state.shiftStartMs) state.shiftStartMs = Date.now();
+        saveState(); render(); toast("Connected • Mining started at Lv 0");
       };
-
       document.getElementById("chartBtn").onclick = openChart;
       document.getElementById("chartBtnWallet").onclick = openChart;
-
-      document.getElementById("lpToggleBtn").onclick = () => {
-        state.lpProfile = state.lpProfile === 20 ? 50 : 20;
-        saveState();
-        render();
-      };
-
+      document.getElementById("lpToggleBtn").onclick = () => { state.lpProfile = state.lpProfile === 20 ? 50 : 20; saveState(); render(); };
       document.getElementById("applyHoldBtn").onclick = () => {
-        const val = Math.max(0, Number(document.getElementById("holdInput").value || 0));
-        state.holding = val;
-        saveState();
-        render();
-        toast(`Holding updated -> Level ${getLevelFromHolding(val)}`);
+        state.holding = Math.max(0, Number(document.getElementById("holdInput").value || 0));
+        saveState(); render(); toast(`Level updated -> Lv ${getLevelFromHolding(state.holding)}`);
       };
-
-      document.getElementById("jumpMyLevelBtn").onclick = () => {
-        levelPage = Math.floor(getLevelFromHolding(state.holding) / PAGE_SIZE);
-        render();
-      };
-      document.getElementById("prevPageBtn").onclick = () => {
-        levelPage = Math.max(0, levelPage - 1);
-        render();
-      };
-      document.getElementById("nextPageBtn").onclick = () => {
-        levelPage = Math.min(Math.floor((MAX_LEVEL - 1) / PAGE_SIZE), levelPage + 1);
-        render();
-      };
+      document.getElementById("jumpMyLevelBtn").onclick = () => { levelPage = Math.floor(getLevelFromHolding(state.holding) / PAGE_SIZE); render(); };
+      document.getElementById("prevPageBtn").onclick = () => { levelPage = Math.max(0, levelPage - 1); render(); };
+      document.getElementById("nextPageBtn").onclick = () => { levelPage = Math.min(Math.floor((MAX_LEVEL - 1) / PAGE_SIZE), levelPage + 1); render(); };
 
       document.getElementById("startShiftBtn").onclick = () => {
         if (!state.walletConnected) return toast("Connect wallet first");
-        state.shiftStartMs = Date.now();
-        saveState();
-        render();
-        toast("24h shift started");
+        state.shiftStartMs = Date.now(); saveState(); render(); toast("24h shift started");
       };
-
-      document.getElementById("claimShiftBtn").onclick = () => {
+      document.getElementById("claimShiftBtn").onclick = async () => {
+        const ok = await playAd("24h Mining Shift Claim");
+        if (!ok) return;
         const lv = getLevelFromHolding(state.holding);
         const rew = dailyRewardForLevel(lv);
-        state.balance += rew;
-        state.shiftStartMs = Date.now(); // Auto-start next shift
-        saveState();
-        render();
-        toast(`Claimed +${rew} $MEOW`);
+        state.balance += rew; state.shiftStartMs = Date.now();
+        pushEarn(`Mining Shift (Lv ${lv})`, rew);
+        saveState(); render(); toast(`Claimed +${rew} $MEOW`);
       };
-
-      document.getElementById("claimDailyBtn").onclick = () => {
+      document.getElementById("claimDailyBtn").onclick = async () => {
         resetDay();
         const today = new Date().toISOString().slice(0, 10);
         if (state.questDayKey === today) return;
         const rew = DAILY_QUESTS[state.questIdx];
-        state.balance += rew;
-        state.questDayKey = today;
-        state.questIdx = (state.questIdx + 1) % DAILY_QUESTS.length;
-        saveState();
-        render();
-        toast(`Daily quest +${rew} $MEOW`);
+        const ok = await playAd(`Daily Quest Day ${state.questIdx + 1}`);
+        if (!ok) return;
+        state.balance += rew; state.questDayKey = today; state.questIdx = (state.questIdx + 1) % DAILY_QUESTS.length;
+        pushEarn(`Daily Quest D${state.questIdx}`, rew);
+        saveState(); render(); toast(`+${rew} $MEOW`);
       };
-
       document.getElementById("copyRefBtn").onclick = () => {
-        state.refs += 1;
+        state.refsTotal += 1;
         navigator.clipboard?.writeText("https://t.me/MeowCompanyBot?start=ref").catch(() => {});
-        saveState();
-        render();
-        toast("Invite link copied");
+        saveState(); render(); toast("Invite link copied");
       };
-
+      document.getElementById("simVerifyRefBtn").onclick = () => {
+        if (state.refsTotal <= state.refsValid) return toast("No pending friends");
+        state.refsValid += 1; state.balance += 150; pushEarn("Valid Referral Bonus", 150);
+        saveState(); render(); toast("Verified 1 friend (+150 $MEOW)");
+      };
+      document.getElementById("histWithdrawTab").onclick = () => { historyTab = "withdraw"; document.getElementById("histWithdrawTab").classList.add("active"); document.getElementById("histEarnTab").classList.remove("active"); renderHistory(); };
+      document.getElementById("histEarnTab").onclick = () => { historyTab = "earn"; document.getElementById("histEarnTab").classList.add("active"); document.getElementById("histWithdrawTab").classList.remove("active"); renderHistory(); };
       document.getElementById("withdrawBtn").onclick = () => {
         resetDay();
         if (!state.walletConnected) return toast("Connect wallet first");
@@ -638,18 +748,15 @@
         if (!amt || amt <= 0 || amt > state.balance) return toast("Invalid amount");
         if (state.withdrawnToday + amt > cap) return toast("Daily level cap reached");
         if (state.globalTonToday + estTon > getGlobalTonCap()) return toast("Global pool cap reached");
-        state.balance -= amt;
-        state.withdrawnToday += amt;
-        state.globalTonToday += estTon;
-        saveState();
-        render();
-        toast(`Queued ${amt.toLocaleString()} $MEOW`);
+        state.balance -= amt; state.withdrawnToday += amt; state.globalTonToday += estTon;
+        state.withdrawHistory.unshift({ amount: amt, status: "Queued", time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) });
+        saveState(); render(); toast(`Queued ${amt.toLocaleString()} $MEOW`);
       };
 
       document.addEventListener("DOMContentLoaded", () => {
         try { window.Telegram?.WebApp?.ready(); window.Telegram?.WebApp?.expand(); } catch (_) {}
-        render();
-        fetchPrice();
+        applyMediaAssets();
+        render(); fetchPrice();
       });
     })();
   </script>
