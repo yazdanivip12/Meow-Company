@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Meow Company — TON Tycoon</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="https://unpkg.com/@tonconnect/ui@latest/dist/tonconnect-ui.min.js"></script>
   <style>
     :root {
       --bg: #e9f2f8;
@@ -107,14 +108,6 @@
       font-weight: 800;
       font-size: 17px;
       box-shadow: 0 8px 20px rgba(14, 165, 233, 0.28);
-      position: relative;
-      overflow: hidden;
-    }
-    .claim-bar-wrap.has-bg {
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-      text-shadow: 0 1px 8px rgba(2, 132, 199, 0.9);
     }
     .progress-track {
       width: 100%;
@@ -147,6 +140,21 @@
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
       padding: 10px 12px; border-radius: 12px; background: var(--surface-2);
       border: 1px solid var(--border); margin-bottom: 8px; font-size: 12px;
+    }
+    table.tier-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 12px;
+    }
+    table.tier-table th, table.tier-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    table.tier-table tr.active-row {
+      background: var(--accent-soft);
+      font-weight: 700;
     }
     .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
     .seg button {
@@ -187,7 +195,6 @@
       width: 100%; max-width: 380px; background: #fff; color: var(--text);
       border-radius: 18px; padding: 18px; border: 1px solid var(--border);
     }
-    code { word-break: break-all; font-size: 11px; }
   </style>
 </head>
 <body>
@@ -207,13 +214,12 @@
   </div>
 
   <div class="app">
-    <!-- Header with small coin icon top-left -->
     <div class="card row">
       <div class="brand-row">
         <img id="miniCoinImg" class="mini-coin" alt="MEOW" />
         <div>
           <div style="font-weight:800;font-size:15px">Meow Company</div>
-          <div class="muted" id="walletHeaderSub">TON network • Disconnected</div>
+          <div class="muted" id="walletHeaderSub">TON • Disconnected</div>
         </div>
       </div>
       <div class="row">
@@ -257,7 +263,6 @@
           <div class="muted" style="margin-top:8px" id="shiftStatusText">Connect wallet to auto-start mining at Level 0.</div>
         </div>
 
-        <!-- Dynamic blue bar without baked-in numbers -->
         <div class="claim-bar-wrap" id="claimBarWrap">
           <span>✦</span>
           <span id="dynamicShiftGain">+0 MEOW</span>
@@ -373,11 +378,17 @@
         </div>
         <input id="withdrawInput" type="number" min="1" placeholder="Amount in $MEOW (min hold 5,000)" />
         <button class="btn" id="withdrawBtn" type="button" style="margin-top:8px">Withdraw</button>
-        <div class="muted" id="withdrawInfo" style="margin-top:8px"></div>
-        <div class="muted" style="margin-top:6px">
-          Jetton: <code>EQCIivl3ugME2kT3msKVIivwlLPOKBj_NDaooLMNeR_EeoXo</code><br/>
-          Treasury: <code>UQCSXoE_j25u6t2xnB4KFhyoEFS-71-CevTJ5H2V2m06QpML</code>
-        </div>
+
+        <table class="tier-table">
+          <thead>
+            <tr>
+              <th>Tier</th>
+              <th>Min Hold</th>
+              <th>Daily Cap</th>
+            </tr>
+          </thead>
+          <tbody id="withdrawTierBody"></tbody>
+        </table>
       </div>
 
       <div class="card">
@@ -402,13 +413,11 @@
 
   <script>
     (function () {
-      // Change to "./assets/..." if you placed the images inside an assets folder
       const COIN_IMG = "./1798460812794.png";
-      const BAR_IMG  = "./1798461037929.png";
-
-      const STORAGE_KEY = "meow_company_v7";
+      const STORAGE_KEY = "meow_company_v8";
       const JETTON = "EQCIivl3ugME2kT3msKVIivwlLPOKBj_NDaooLMNeR_EeoXo";
       const CHART_URL = `https://www.geckoterminal.com/ton/tokens/${JETTON}`;
+      const MANIFEST_URL = `${window.location.origin}${window.location.pathname.replace(/\/[^/]*$/, "/")}tonconnect-manifest.json`;
       const MAX_LEVEL = 1000;
       const PAGE_SIZE = 20;
       const MIN_HOLD = 5000;
@@ -420,11 +429,25 @@
         { id: "lp", title: "Check $MEOW Pool on STON.fi", reward: 500, ad: false }
       ];
 
+      const LP_TIERS = {
+        20: [
+          { name: "Tier 1", minHold: 5000, cap: 1500 },
+          { name: "Tier 2", minHold: 15000, cap: 5000 },
+          { name: "Tier 3", minHold: 50000, cap: 12000 }
+        ],
+        50: [
+          { name: "Tier 1", minHold: 5000, cap: 3750 },
+          { name: "Tier 2", minHold: 15000, cap: 12500 },
+          { name: "Tier 3", minHold: 50000, cap: 30000 }
+        ]
+      };
+
       let livePriceTon = 0.000025;
       let livePriceUsd = null;
       let priceSource = "Ref Pool Price";
       let levelPage = 0;
       let historyTab = "withdraw";
+      let tonConnectUI = null;
 
       const defaultState = {
         walletConnected: false,
@@ -467,27 +490,45 @@
         const mini = document.getElementById("miniCoinImg");
         const hero = document.getElementById("heroCoinImg");
         const fallback = document.getElementById("coinFallbackSvg");
-        const bar = document.getElementById("claimBarWrap");
-
-        if (mini) {
-          mini.src = COIN_IMG;
-          mini.onerror = () => { mini.style.display = "none"; };
-        }
+        if (mini) { mini.src = COIN_IMG; mini.onerror = () => { mini.style.display = "none"; }; }
         if (hero) {
           hero.src = COIN_IMG;
-          hero.onerror = () => {
-            hero.style.display = "none";
-            if (fallback) fallback.style.display = "block";
-          };
+          hero.onerror = () => { hero.style.display = "none"; if (fallback) fallback.style.display = "block"; };
         }
-        if (bar) {
-          const probe = new Image();
-          probe.onload = () => {
-            bar.style.backgroundImage = `url("${BAR_IMG}")`;
-            bar.classList.add("has-bg");
-          };
-          probe.src = BAR_IMG;
-        }
+      }
+
+      async function fetchRealJettonHolding(ownerAddress) {
+        try {
+          const url = `https://tonapi.io/v2/accounts/${encodeURIComponent(ownerAddress)}/jettons/${encodeURIComponent(JETTON)}`;
+          const res = await fetch(url);
+          if (!res.ok) return null;
+          const data = await res.json();
+          const rawBalance = Number(data?.balance || 0);
+          const decimals = Number(data?.jetton?.decimals ?? 9);
+          return rawBalance / Math.pow(10, decimals);
+        } catch (_) { return null; }
+      }
+
+      function initTonConnect() {
+        if (!window.TONCONNECT_UI) return;
+        try {
+          tonConnectUI = new window.TONCONNECT_UI.TonConnectUI({ manifestUrl: MANIFEST_URL });
+          tonConnectUI.onStatusChange(async (wallet) => {
+            if (wallet?.account?.address) {
+              state.walletConnected = true;
+              state.walletAddress = wallet.account.address;
+              if (!state.shiftStartMs) state.shiftStartMs = Date.now();
+              const realHolding = await fetchRealJettonHolding(wallet.account.address);
+              if (typeof realHolding === "number" && !Number.isNaN(realHolding)) {
+                state.holding = Math.floor(realHolding);
+              }
+              saveState(); render(); toast("TON wallet connected");
+            } else {
+              state.walletConnected = false; state.walletAddress = "";
+              saveState(); render();
+            }
+          });
+        } catch (_) {}
       }
 
       function playAd(placement) {
@@ -497,9 +538,7 @@
           const pill = document.getElementById("adTimerPill");
           document.getElementById("adPlacementText").textContent = `Reward verification for: ${placement}`;
           let sec = 3;
-          btn.disabled = true;
-          btn.textContent = `Wait ${sec}s...`;
-          pill.textContent = `${sec}s`;
+          btn.disabled = true; btn.textContent = `Wait ${sec}s...`; pill.textContent = `${sec}s`;
           backdrop.classList.add("open");
           const iv = setInterval(() => {
             sec -= 1;
@@ -528,9 +567,11 @@
         if (!state.walletConnected) return 0;
         return lv === 0 ? 80 : Math.round(120 * Math.pow(lv, 0.85));
       }
-      function getTierDailyCap(lv) {
-        const base = state.lpProfile === 50 ? 2500 : 1200;
-        return Math.round(base * (1 + lv / 250));
+      function getActiveTier(holding) {
+        const tiers = LP_TIERS[state.lpProfile];
+        let active = null;
+        for (const t of tiers) { if (holding >= t.minHold) active = t; }
+        return active;
       }
       function getGlobalTonCap() { return state.lpProfile === 50 ? 3.75 : 1.5; }
 
@@ -550,6 +591,16 @@
           const usd = parseFloat(d?.asset?.dex_usd_price || "0");
           if (usd > 0) { livePriceUsd = usd; priceSource = "Live • STON.fi"; render(); }
         } catch (_) {}
+      }
+
+      function renderTierTable() {
+        const tiers = LP_TIERS[state.lpProfile];
+        const active = getActiveTier(state.holding);
+        const body = document.getElementById("withdrawTierBody");
+        body.innerHTML = tiers.map((t) => {
+          const isAct = active && active.name === t.name;
+          return `<tr class="${isAct ? "active-row" : ""}"><td>${t.name}</td><td>${t.minHold.toLocaleString()}</td><td>${t.cap.toLocaleString()} $MEOW</td></tr>`;
+        }).join("");
       }
 
       function renderLevels(currentLv) {
@@ -584,9 +635,10 @@
         const lv = getLevelFromHolding(state.holding);
         const dailyRew = dailyRewardForLevel(lv);
         const nextReq = lv < MAX_LEVEL ? holdForLevel(lv + 1) : null;
+        const shortAddr = state.walletAddress ? `${state.walletAddress.slice(0, 6)}...${state.walletAddress.slice(-4)}` : "";
 
         document.getElementById("connectWalletBtn").textContent = state.walletConnected ? "Connected" : "Connect";
-        document.getElementById("walletHeaderSub").textContent = state.walletConnected ? `TON • ${state.walletAddress}` : "TON • Disconnected";
+        document.getElementById("walletHeaderSub").textContent = state.walletConnected ? `TON • ${shortAddr}` : "TON • Disconnected";
         document.getElementById("lpToggleBtn").textContent = `Pool: ${state.lpProfile} TON`;
         document.getElementById("headerLevel").textContent = `Lv ${lv}`;
         document.getElementById("mineBalanceText").textContent = `${state.balance.toLocaleString()} $MEOW`;
@@ -655,22 +707,17 @@
           btn.disabled = done;
           btn.onclick = async () => {
             if (t.ad) { const ok = await playAd(t.title); if (!ok) return; }
-            state.tasksDone[t.id] = true;
-            state.balance += t.reward;
+            state.tasksDone[t.id] = true; state.balance += t.reward;
             pushEarn(`Task: ${t.title}`, t.reward);
             saveState(); render(); toast(`+${t.reward} $MEOW`);
           };
-          row.appendChild(btn);
-          tc.appendChild(row);
+          row.appendChild(btn); tc.appendChild(row);
         });
 
         document.getElementById("refTotalText").textContent = String(state.refsTotal);
         document.getElementById("refValidText").textContent = String(state.refsValid);
 
-        const cap = getTierDailyCap(lv);
-        const rem = Math.max(0, cap - state.withdrawnToday);
-        document.getElementById("withdrawInfo").textContent =
-          `Min hold: ${MIN_HOLD.toLocaleString()} $MEOW | Tier cap left: ${rem.toLocaleString()} $MEOW | Pool cap: ${state.globalTonToday.toFixed(3)} / ${getGlobalTonCap()} TON`;
+        renderTierTable();
         renderHistory();
       }
 
@@ -683,13 +730,18 @@
         };
       });
 
-      document.getElementById("connectWalletBtn").onclick = () => {
-        if (state.walletConnected) { state.walletConnected = false; state.walletAddress = ""; saveState(); render(); return toast("Disconnected"); }
-        state.walletConnected = true;
-        state.walletAddress = "UQCSXoE...06QpML";
-        if (!state.shiftStartMs) state.shiftStartMs = Date.now();
-        saveState(); render(); toast("Connected • Mining started at Lv 0");
+      document.getElementById("connectWalletBtn").onclick = async () => {
+        if (tonConnectUI) {
+          if (state.walletConnected) await tonConnectUI.disconnect();
+          else await tonConnectUI.openModal();
+          return;
+        }
+        state.walletConnected = !state.walletConnected;
+        state.walletAddress = state.walletConnected ? "UQCSXoE...06QpML" : "";
+        if (state.walletConnected && !state.shiftStartMs) state.shiftStartMs = Date.now();
+        saveState(); render();
       };
+
       document.getElementById("chartBtn").onclick = openChart;
       document.getElementById("chartBtnWallet").onclick = openChart;
       document.getElementById("lpToggleBtn").onclick = () => { state.lpProfile = state.lpProfile === 20 ? 50 : 20; saveState(); render(); };
@@ -741,12 +793,11 @@
         resetDay();
         if (!state.walletConnected) return toast("Connect wallet first");
         const amt = Number(document.getElementById("withdrawInput").value || 0);
-        const lv = getLevelFromHolding(state.holding);
-        const cap = getTierDailyCap(lv);
+        const activeTier = getActiveTier(state.holding);
         const estTon = amt * livePriceTon;
-        if (state.holding < MIN_HOLD) return toast("Hold at least 5,000 $MEOW");
+        if (!activeTier || state.holding < MIN_HOLD) return toast("Hold at least 5,000 $MEOW");
         if (!amt || amt <= 0 || amt > state.balance) return toast("Invalid amount");
-        if (state.withdrawnToday + amt > cap) return toast("Daily level cap reached");
+        if (state.withdrawnToday + amt > activeTier.cap) return toast("Daily tier cap reached");
         if (state.globalTonToday + estTon > getGlobalTonCap()) return toast("Global pool cap reached");
         state.balance -= amt; state.withdrawnToday += amt; state.globalTonToday += estTon;
         state.withdrawHistory.unshift({ amount: amt, status: "Queued", time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) });
@@ -756,6 +807,7 @@
       document.addEventListener("DOMContentLoaded", () => {
         try { window.Telegram?.WebApp?.ready(); window.Telegram?.WebApp?.expand(); } catch (_) {}
         applyMediaAssets();
+        initTonConnect();
         render(); fetchPrice();
       });
     })();
