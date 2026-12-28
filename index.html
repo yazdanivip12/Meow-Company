@@ -27,7 +27,7 @@
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 96px;
+      padding-bottom: 118px;
     }
     .hero-header {
       background: linear-gradient(155deg, #ff3b6b 0%, #e11d48 58%, #9f1239 100%);
@@ -50,7 +50,7 @@
       pointer-events: none;
     }
     .hero-inner { max-width: 520px; margin: 0 auto; position: relative; z-index: 1; }
-    .app { max-width: 520px; margin: -12px auto 0; padding: 0 14px 14px; position: relative; z-index: 2; }
+    .app { max-width: 520px; margin: -12px auto 0; padding: 0 14px 18px; position: relative; z-index: 2; }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -197,13 +197,26 @@
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
     .nav {
-      position: fixed; bottom: 0; left: 0; right: 0;
-      background: #ffffff; border-top: 1px solid var(--border);
-      box-shadow: 0 -8px 24px rgba(190, 18, 60, 0.08);
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 6px);
+      z-index: 950;
+      padding: 0 12px;
+      pointer-events: none;
     }
     .nav-inner {
-      max-width: 520px; margin: 0 auto;
-      display: grid; grid-template-columns: repeat(5, 1fr); padding: 7px 6px; gap: 4px;
+      max-width: 520px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 7px 6px;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.98);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      box-shadow: 0 12px 28px rgba(159, 18, 57, 0.16);
+      pointer-events: auto;
     }
     .nav button {
       background: transparent; border: 0; color: var(--muted);
@@ -218,11 +231,11 @@
     .toast {
       position: fixed; top: 14px; left: 50%; transform: translateX(-50%);
       background: #1f1218; border: 2px solid var(--rose); color: #fff;
-      padding: 10px 16px; border-radius: 999px; font-size: 12px; display: none; z-index: 999;
+      padding: 10px 16px; border-radius: 999px; font-size: 12px; display: none; z-index: 1100;
     }
     .ad-backdrop {
       position: fixed; inset: 0; background: rgba(31, 18, 24, 0.65);
-      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 1000;
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 1200;
     }
     .ad-backdrop.open { display: flex; }
     .ad-modal {
@@ -474,7 +487,7 @@
     </section>
   </main>
 
-  <nav class="nav">
+  <nav class="nav" aria-label="Bottom navigation">
     <div class="nav-inner">
       <button type="button" data-tab="mine" class="active">Mine</button>
       <button type="button" data-tab="market">Market</button>
@@ -488,7 +501,7 @@
     (function () {
       const COIN_IMG = "./1798460812794.png";
       const API_BASE = ""; // Example: "https://meow-worker.your-subdomain.workers.dev"
-      const STORAGE_KEY = "meow_company_crimson_white_v1";
+      const STORAGE_KEY = "meow_company_crimson_white_v2";
       const JETTON = "EQCIivl3ugME2kT3msKVIivwlLPOKBj_NDaooLMNeR_EeoXo";
       const CHART_URL = `https://www.geckoterminal.com/ton/tokens/${JETTON}`;
       const MANIFEST_URL = `${window.location.origin}${window.location.pathname.replace(/\/[^/]*$/, "/")}tonconnect-manifest.json`;
@@ -660,9 +673,12 @@
         }
         return lv;
       }
+      function previewRewardForLevel(lv) {
+        return lv === 0 ? 80 : Math.round(120 * Math.pow(lv, 0.85));
+      }
       function dailyRewardForLevel(lv) {
         if (!state.walletConnected) return 0;
-        return lv === 0 ? 80 : Math.round(120 * Math.pow(lv, 0.85));
+        return previewRewardForLevel(lv);
       }
       function getActiveTier(holding) {
         const tiers = LP_TIERS[state.lpProfile];
@@ -718,10 +734,14 @@
         grid.innerHTML = "";
         for (let lv = start; lv <= end; lv++) {
           const req = holdForLevel(lv);
-          const rew = lv === 0 ? 80 : dailyRewardForLevel(lv);
+          const rew = previewRewardForLevel(lv);
+          const weekly = rew * 7;
           const div = document.createElement("div");
           div.className = "lvl-card" + (lv === currentLv ? " active" : "");
-          div.innerHTML = `<div class="row"><strong>Lv ${lv}</strong><span class="muted">${rew}/d</span></div><div class="muted" style="margin-top:4px">Hold: ${req.toLocaleString()}</div>`;
+          div.innerHTML = `
+            <div class="row"><strong>Lv ${lv}</strong><span class="muted">${rew.toLocaleString()}/d</span></div>
+            <div class="muted" style="margin-top:4px">Hold: ${req.toLocaleString()} • ${weekly.toLocaleString()}/w</div>
+          `;
           grid.appendChild(div);
         }
       }
@@ -839,6 +859,7 @@
           document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
           b.classList.add("active");
           document.getElementById("tab-" + b.dataset.tab).classList.add("active");
+          window.scrollTo({ top: 0, behavior: "smooth" });
         };
       });
 
