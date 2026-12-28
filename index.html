@@ -3,121 +3,152 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Meow Company — Luxury TON Tycoon</title>
+  <title>Meow Company — TON Tycoon</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script src="https://unpkg.com/@tonconnect/ui@latest/dist/tonconnect-ui.min.js"></script>
   <style>
     :root {
-      --bg: #1b060b;
-      --bg-grad: radial-gradient(circle at top, #5c0d22 0%, #2a0712 48%, #140308 100%);
-      --surface: rgba(46, 10, 22, 0.92);
-      --surface-2: rgba(74, 15, 34, 0.85);
-      --accent: #e11d48;
-      --accent-2: #fb7185;
-      --gold: #fcd34d;
-      --accent-soft: rgba(251, 113, 133, 0.18);
-      --text: #fff5f7;
-      --muted: #f3b8c5;
-      --ok: #34d399;
-      --border: rgba(251, 113, 133, 0.26);
+      --bg: #fff7f8;
+      --surface: #ffffff;
+      --surface-2: #fff1f3;
+      --crimson: #e11d48;
+      --crimson-dark: #be123c;
+      --rose: #fb7185;
+      --gold: #f59e0b;
+      --soft: rgba(225, 29, 72, 0.12);
+      --text: #1f1218;
+      --muted: #7c5c66;
+      --ok: #16a34a;
+      --border: #ffd5de;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg-grad);
+      background: var(--bg);
       color: var(--text);
-      min-height: 100vh;
-      padding-bottom: 94px;
+      padding-bottom: 96px;
     }
-    .app { max-width: 520px; margin: 0 auto; padding: 14px; }
+    .hero-header {
+      background: linear-gradient(155deg, #ff3b6b 0%, #e11d48 58%, #9f1239 100%);
+      color: #fff;
+      padding: 16px 16px 26px;
+      border-bottom-left-radius: 30px;
+      border-bottom-right-radius: 30px;
+      box-shadow: 0 12px 28px rgba(225, 29, 72, 0.25);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-header::after {
+      content: "🐾";
+      position: absolute;
+      right: -12px;
+      bottom: -24px;
+      font-size: 112px;
+      opacity: 0.14;
+      transform: rotate(-18deg);
+      pointer-events: none;
+    }
+    .hero-inner { max-width: 520px; margin: 0 auto; position: relative; z-index: 1; }
+    .app { max-width: 520px; margin: -12px auto 0; padding: 0 14px 14px; position: relative; z-index: 2; }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 26px;
       padding: 16px;
       margin-bottom: 13px;
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      box-shadow: 0 10px 24px rgba(190, 18, 60, 0.06);
     }
     .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .brand-row { display: flex; align-items: center; gap: 11px; }
-    .mini-coin {
-      width: 40px; height: 40px; border-radius: 999px; object-fit: cover;
-      border: 2px solid rgba(252, 211, 77, 0.75);
-      box-shadow: 0 0 18px rgba(225, 29, 72, 0.45);
-      background: #3b0b19; flex-shrink: 0;
+    .brand-row { display: flex; align-items: center; gap: 10px; }
+    .logo-badge {
+      width: 44px; height: 44px; border-radius: 16px;
+      background: linear-gradient(160deg, #fff1f3, #ffe4e6);
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden; flex-shrink: 0;
+    }
+    .logo-badge img { width: 100%; height: 100%; object-fit: cover; }
+    .user-chip {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(8px);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #fff;
+      cursor: pointer;
     }
     .muted { color: var(--muted); font-size: 12px; line-height: 1.5; }
     .pill {
-      background: linear-gradient(180deg, rgba(251, 113, 133, 0.25), rgba(159, 18, 57, 0.45));
-      border: 1px solid rgba(252, 211, 77, 0.4);
-      color: #fff;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--crimson-dark);
       padding: 6px 12px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 800;
       text-align: center;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
     }
     .btn {
       width: 100%; border: 0; border-radius: 22px; padding: 13px 16px;
       font-weight: 800; font-size: 14px; cursor: pointer;
-      background: linear-gradient(180deg, #ff4d79 0%, #e11d48 55%, #9f1239 100%);
+      background: linear-gradient(180deg, #ff4d79 0%, #e11d48 62%, #be123c 100%);
       color: #fff;
-      box-shadow: 0 10px 24px rgba(225, 29, 72, 0.45), inset 0 2px 0 rgba(255, 255, 255, 0.32);
-      transition: transform 0.14s ease, filter 0.14s ease;
+      box-shadow: 0 10px 20px rgba(225, 29, 72, 0.28), inset 0 2px 0 rgba(255, 255, 255, 0.35);
+      transition: transform 0.14s ease;
     }
     .btn:active { transform: scale(0.97); }
-    .btn:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+    .btn:disabled { opacity: 0.48; cursor: not-allowed; box-shadow: none; }
     .btn-withdraw-puffy {
-      padding: 17px 20px;
+      padding: 18px 22px;
       font-size: 16px;
-      border-radius: 28px;
+      border-radius: 30px;
       letter-spacing: 0.3px;
-      background: linear-gradient(180deg, #fb7185 0%, #e11d48 52%, #881337 100%);
-      box-shadow: 0 14px 30px rgba(225, 29, 72, 0.55), 0 0 0 2px rgba(252, 211, 77, 0.25), inset 0 3px 0 rgba(255, 255, 255, 0.38);
+      background: linear-gradient(180deg, #ff6b8b 0%, #e11d48 56%, #9f1239 100%);
+      box-shadow: 0 14px 28px rgba(225, 29, 72, 0.36), 0 0 0 3px rgba(255, 228, 230, 0.9), inset 0 3px 0 rgba(255, 255, 255, 0.45);
     }
     .btn-ghost {
-      background: linear-gradient(180deg, rgba(136, 19, 55, 0.72), rgba(76, 5, 25, 0.88));
-      color: var(--text);
-      border: 1px solid rgba(251, 113, 133, 0.42);
+      background: var(--surface-2);
+      color: var(--crimson-dark);
+      border: 1px solid var(--border);
       border-radius: 18px;
       padding: 9px 13px;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
     }
     .coin-stage {
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       padding: 18px 12px;
-      background: radial-gradient(circle at center, rgba(251, 113, 133, 0.18), rgba(38, 7, 18, 0.88));
+      background: radial-gradient(circle at center, #ffe4e8 0%, #fff7f8 72%);
       border: 1px solid var(--border);
-      border-radius: 24px;
+      border-radius: 26px;
       margin: 12px 0;
     }
     .coin-stage img.hero-coin {
-      width: 156px; height: 156px; object-fit: contain; border-radius: 999px;
-      filter: drop-shadow(0 12px 26px rgba(225, 29, 72, 0.52));
+      width: 152px; height: 152px; object-fit: contain; border-radius: 999px;
+      filter: drop-shadow(0 12px 20px rgba(225, 29, 72, 0.25));
     }
     .claim-bar-wrap {
       margin: 12px 0 8px;
-      background: linear-gradient(90deg, #881337, #e11d48, #fb7185, #e11d48, #881337);
+      background: linear-gradient(90deg, #be123c, #f43f5e, #fb7185, #f43f5e, #be123c);
       border-radius: 999px;
       padding: 13px 18px;
       color: #fff;
       display: flex; align-items: center; justify-content: center; gap: 9px;
       font-weight: 900; font-size: 17px;
-      border: 1px solid rgba(252, 211, 77, 0.45);
-      box-shadow: 0 10px 24px rgba(225, 29, 72, 0.4), inset 0 2px 0 rgba(255, 255, 255, 0.3);
+      box-shadow: 0 10px 22px rgba(225, 29, 72, 0.26), inset 0 2px 0 rgba(255, 255, 255, 0.35);
     }
     .progress-track {
-      width: 100%; height: 10px; background: rgba(255, 255, 255, 0.1);
+      width: 100%; height: 10px; background: #ffe4e8;
       border-radius: 999px; overflow: hidden; margin: 8px 0 6px;
     }
     .progress-fill {
       height: 100%; width: 0%;
-      background: linear-gradient(90deg, #f43f5e, #fcd34d);
+      background: linear-gradient(90deg, #e11d48, #fb7185);
       transition: width 0.25s ease;
     }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -126,13 +157,13 @@
       background: var(--surface-2); border: 1px solid var(--border);
       border-radius: 16px; padding: 8px 3px; text-align: center; font-size: 11px;
     }
-    .day-box.done { border-color: var(--ok); background: rgba(52, 211, 153, 0.16); }
-    .day-box.current { border-color: var(--gold); font-weight: 800; }
+    .day-box.done { border-color: var(--ok); background: rgba(22, 163, 74, 0.12); color: var(--ok); }
+    .day-box.current { border-color: var(--crimson); font-weight: 900; }
     .lvl-card {
       background: var(--surface-2); border: 1px solid var(--border);
       border-radius: 20px; padding: 12px;
     }
-    .lvl-card.active { border-color: var(--gold); background: var(--accent-soft); }
+    .lvl-card.active { border-color: var(--crimson); background: var(--soft); }
     .task-item, .hist-item {
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
       padding: 12px 14px; border-radius: 20px; background: var(--surface-2);
@@ -140,35 +171,35 @@
     }
     .profile-banner {
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      padding: 13px 14px; border-radius: 22px; margin-bottom: 12px;
-      background: linear-gradient(135deg, rgba(225, 29, 72, 0.35), rgba(76, 5, 25, 0.9));
-      border: 1px solid rgba(252, 211, 77, 0.35);
+      padding: 14px 16px; border-radius: 24px; margin-bottom: 13px;
+      background: linear-gradient(135deg, #fff1f3, #ffe4e8);
+      border: 1px solid var(--border);
     }
     table.tier-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 12px; }
     table.tier-table th, table.tier-table td {
       padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left;
     }
-    table.tier-table tr.active-row { background: var(--accent-soft); font-weight: 800; }
+    table.tier-table tr.active-row { background: var(--soft); font-weight: 800; color: var(--crimson-dark); }
     .branch-node {
-      margin-top: 8px; padding: 10px 12px; border-radius: 18px;
-      background: var(--surface-2); border-left: 4px solid var(--accent-2);
+      margin-top: 8px; padding: 11px 13px; border-radius: 18px;
+      background: var(--surface-2); border-left: 4px solid var(--crimson);
       border-top: 1px solid var(--border); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border);
       font-size: 12px;
     }
-    .branch-sub { margin-left: 16px; border-left-color: var(--gold); }
-    .branch-sub2 { margin-left: 32px; border-left-color: #fda4af; }
+    .branch-sub { margin-left: 16px; border-left-color: var(--rose); }
+    .branch-sub2 { margin-left: 32px; border-left-color: var(--gold); }
     .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
     .seg button {
       padding: 10px; border-radius: 18px; border: 1px solid var(--border);
       background: var(--surface-2); color: var(--muted); font-weight: 800; cursor: pointer;
     }
-    .seg button.active { background: var(--accent-soft); color: #fff; border-color: var(--accent-2); }
+    .seg button.active { background: var(--crimson); color: #fff; border-color: var(--crimson); }
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
     .nav {
       position: fixed; bottom: 0; left: 0; right: 0;
-      background: rgba(24, 5, 11, 0.94); backdrop-filter: blur(14px);
-      border-top: 1px solid var(--border);
+      background: #ffffff; border-top: 1px solid var(--border);
+      box-shadow: 0 -8px 24px rgba(190, 18, 60, 0.08);
     }
     .nav-inner {
       max-width: 520px; margin: 0 auto;
@@ -178,11 +209,7 @@
       background: transparent; border: 0; color: var(--muted);
       padding: 9px 2px; border-radius: 18px; font-size: 11px; font-weight: 800; cursor: pointer;
     }
-    .nav button.active {
-      color: #fff;
-      background: linear-gradient(180deg, rgba(251, 113, 133, 0.35), rgba(159, 18, 57, 0.65));
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
-    }
+    .nav button.active { color: #fff; background: var(--crimson); }
     input {
       width: 100%; padding: 13px 15px; border-radius: 20px;
       border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
@@ -190,16 +217,16 @@
     }
     .toast {
       position: fixed; top: 14px; left: 50%; transform: translateX(-50%);
-      background: #4c0519; border: 1px solid var(--gold); color: #fff;
+      background: #1f1218; border: 2px solid var(--rose); color: #fff;
       padding: 10px 16px; border-radius: 999px; font-size: 12px; display: none; z-index: 999;
     }
     .ad-backdrop {
-      position: fixed; inset: 0; background: rgba(12, 2, 6, 0.8);
+      position: fixed; inset: 0; background: rgba(31, 18, 24, 0.65);
       display: none; align-items: center; justify-content: center; padding: 16px; z-index: 1000;
     }
     .ad-backdrop.open { display: flex; }
     .ad-modal {
-      width: 100%; max-width: 380px; background: #2e0a16; color: var(--text);
+      width: 100%; max-width: 380px; background: #fff; color: var(--text);
       border-radius: 26px; padding: 20px; border: 1px solid var(--border);
     }
   </style>
@@ -220,22 +247,26 @@
     </div>
   </div>
 
-  <div class="app">
-    <!-- Top Header & Profile Summary -->
-    <div class="card row">
+  <header class="hero-header">
+    <div class="hero-inner row">
       <div class="brand-row">
-        <img id="miniCoinImg" class="mini-coin" alt="MEOW" />
+        <div class="logo-badge">
+          <img id="miniCoinImg" alt="MEOW" />
+          <span id="logoFallbackEmoji" style="font-size:22px">🐱</span>
+        </div>
         <div>
-          <div style="font-weight:900;font-size:15px">Meow Company</div>
-          <div class="muted" id="walletHeaderSub">TON • Disconnected</div>
+          <div style="font-weight:900;font-size:18px;letter-spacing:0.2px">Meow Company</div>
+          <div style="font-size:12px;opacity:0.9" id="walletHeaderSub">TON • Disconnected</div>
         </div>
       </div>
       <div class="row">
-        <button class="btn-ghost" id="connectWalletBtn" type="button">Connect</button>
-        <span class="pill" id="headerLevel">Lv 0</span>
+        <button class="user-chip" id="connectWalletBtn" type="button">Connect</button>
+        <span class="user-chip" id="headerLevel">Lv 0</span>
       </div>
     </div>
+  </header>
 
+  <main class="app">
     <!-- MINE -->
     <section id="tab-mine" class="tab-panel active">
       <div class="card">
@@ -257,24 +288,16 @@
 
         <div class="coin-stage">
           <img id="heroCoinImg" class="hero-coin" alt="MEOW Coin" />
-          <svg id="coinFallbackSvg" style="display:none" width="124" height="124" viewBox="0 0 120 120" aria-label="MEOW coin">
-            <defs>
-              <linearGradient id="meowLux" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#fb7185" />
-                <stop offset="100%" stop-color="#9f1239" />
-              </linearGradient>
-            </defs>
-            <circle cx="60" cy="60" r="54" fill="url(#meowLux)" stroke="#fcd34d" stroke-width="4" />
-            <circle cx="60" cy="60" r="41" fill="#2e0a16" />
-            <text x="60" y="66" text-anchor="middle" font-size="18" font-weight="900" fill="#fcd34d">MEOW</text>
-          </svg>
+          <div id="coinFallbackSvg" style="display:none;text-align:center">
+            <div style="width:116px;height:116px;border-radius:999px;background:linear-gradient(155deg,#ff4d79,#be123c);display:flex;align-items:center;justify-content:center;font-size:48px;box-shadow:0 12px 24px rgba(225,29,72,0.3)">🐱</div>
+          </div>
           <div class="muted" style="margin-top:9px" id="shiftStatusText">Connect wallet to auto-start mining at Level 0.</div>
         </div>
 
         <div class="claim-bar-wrap">
-          <span>✦</span>
+          <span>🐾</span>
           <span id="dynamicShiftGain">+0 MEOW</span>
-          <span>✦</span>
+          <span>🐾</span>
         </div>
 
         <div class="progress-track">
@@ -402,7 +425,6 @@
             </tr>
           </tbody>
         </table>
-
         <div id="branchTreeList" style="margin-top:10px"></div>
       </div>
     </section>
@@ -427,7 +449,7 @@
         </div>
         <input id="withdrawInput" type="number" min="1" placeholder="Amount in $MEOW (min hold 5,000)" />
         <button class="btn btn-withdraw-puffy" id="withdrawBtn" type="button" style="margin-top:12px">
-          ✦ Withdraw $MEOW ✦
+          🐾 Withdraw $MEOW 🐾
         </button>
 
         <table class="tier-table">
@@ -450,7 +472,7 @@
         <div id="historyList"></div>
       </div>
     </section>
-  </div>
+  </main>
 
   <nav class="nav">
     <div class="nav-inner">
@@ -465,7 +487,8 @@
   <script>
     (function () {
       const COIN_IMG = "./1798460812794.png";
-      const STORAGE_KEY = "meow_company_lux_v1";
+      const API_BASE = ""; // Example: "https://meow-worker.your-subdomain.workers.dev"
+      const STORAGE_KEY = "meow_company_crimson_white_v1";
       const JETTON = "EQCIivl3ugME2kT3msKVIivwlLPOKBj_NDaooLMNeR_EeoXo";
       const CHART_URL = `https://www.geckoterminal.com/ton/tokens/${JETTON}`;
       const MANIFEST_URL = `${window.location.origin}${window.location.pathname.replace(/\/[^/]*$/, "/")}tonconnect-manifest.json`;
@@ -539,14 +562,38 @@
         state.earnHistory = state.earnHistory.slice(0, 30);
       }
 
+      function getInitData() {
+        try { return window.Telegram?.WebApp?.initData || ""; } catch (_) { return ""; }
+      }
+
+      async function apiPost(path, payload) {
+        if (!API_BASE) return null;
+        const res = await fetch(`${API_BASE}${path}`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "X-Telegram-Init-Data": getInitData()
+          },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || "Backend error");
+        return data;
+      }
+
       function applyMediaAssets() {
         const mini = document.getElementById("miniCoinImg");
+        const emoji = document.getElementById("logoFallbackEmoji");
         const hero = document.getElementById("heroCoinImg");
         const fallback = document.getElementById("coinFallbackSvg");
-        if (mini) { mini.src = COIN_IMG; mini.onerror = () => { mini.style.display = "none"; }; }
+        if (mini) {
+          mini.onload = () => { if (emoji) emoji.style.display = "none"; };
+          mini.onerror = () => { mini.style.display = "none"; if (emoji) emoji.style.display = "inline"; };
+          mini.src = COIN_IMG;
+        }
         if (hero) {
-          hero.src = COIN_IMG;
           hero.onerror = () => { hero.style.display = "none"; if (fallback) fallback.style.display = "block"; };
+          hero.src = COIN_IMG;
         }
       }
 
@@ -653,20 +700,13 @@
       }
 
       function renderBranchTree() {
-        const el = document.getElementById("branchTreeList");
         const t1Bonus = state.refsValid * 150;
         const t2Bonus = state.t2Count * 60;
         const t3Bonus = state.t3Count * 24;
-        el.innerHTML = `
-          <div class="branch-node">
-            <strong>You</strong> • Direct Valid: ${state.refsValid} (10% • +${t1Bonus.toLocaleString()} $MEOW)
-          </div>
-          <div class="branch-node branch-sub">
-            ↳ <strong>Tier 2 Branches</strong>: ${state.t2Count} friends invited by your friends (5% • +${t2Bonus.toLocaleString()} $MEOW)
-          </div>
-          <div class="branch-node branch-sub2">
-            ↳ <strong>Tier 3 Branches</strong>: ${state.t3Count} deep invites (2% • +${t3Bonus.toLocaleString()} $MEOW)
-          </div>
+        document.getElementById("branchTreeList").innerHTML = `
+          <div class="branch-node"><strong>You</strong> • Direct Valid: ${state.refsValid} (10% • +${t1Bonus.toLocaleString()} $MEOW)</div>
+          <div class="branch-node branch-sub">↳ <strong>Tier 2 Branches</strong>: ${state.t2Count} (5% • +${t2Bonus.toLocaleString()} $MEOW)</div>
+          <div class="branch-node branch-sub2">↳ <strong>Tier 3 Branches</strong>: ${state.t3Count} (2% • +${t3Bonus.toLocaleString()} $MEOW)</div>
         `;
       }
 
@@ -854,20 +894,28 @@
         navigator.clipboard?.writeText("https://t.me/MeowCompanyBot?start=ref").catch(() => {});
         saveState(); render(); toast("Invite link copied");
       };
-      document.getElementById("simVerifyRefBtn").onclick = () => {
-        if (state.refsTotal <= state.refsValid) state.refsTotal += 1;
-        state.refsValid += 1;
-        state.t2Count += 2;
-        state.t3Count += 3;
-        const bonus = 150 + (2 * 60) + (3 * 24);
-        state.balance += bonus;
-        state.treeEarned += bonus;
-        pushEarn("Referral Branch Wave", bonus);
-        saveState(); render(); toast(`Branch wave +${bonus} $MEOW`);
+      document.getElementById("simVerifyRefBtn").onclick = async () => {
+        const waveId = `wave_${Date.now()}`;
+        const bonus = 150 + 2 * 60 + 3 * 24;
+        try {
+          if (API_BASE && state.walletAddress) {
+            const resp = await apiPost("/api/referral/verify", { wallet: state.walletAddress, waveId });
+            state.balance = Number(resp.balance ?? state.balance + bonus);
+          } else {
+            state.balance += bonus;
+          }
+          if (state.refsTotal <= state.refsValid) state.refsTotal += 1;
+          state.refsValid += 1; state.t2Count += 2; state.t3Count += 3;
+          state.treeEarned += bonus;
+          pushEarn("Referral Branch Wave", bonus);
+          saveState(); render(); toast(`Branch wave +${bonus} $MEOW`);
+        } catch (err) {
+          toast(err.message || "Verification failed");
+        }
       };
       document.getElementById("histWithdrawTab").onclick = () => { historyTab = "withdraw"; document.getElementById("histWithdrawTab").classList.add("active"); document.getElementById("histEarnTab").classList.remove("active"); renderHistory(); };
       document.getElementById("histEarnTab").onclick = () => { historyTab = "earn"; document.getElementById("histEarnTab").classList.add("active"); document.getElementById("histWithdrawTab").classList.remove("active"); renderHistory(); };
-      document.getElementById("withdrawBtn").onclick = () => {
+      document.getElementById("withdrawBtn").onclick = async () => {
         resetDay();
         if (!state.walletConnected) return toast("Connect wallet first");
         const amt = Number(document.getElementById("withdrawInput").value || 0);
@@ -877,9 +925,21 @@
         if (!amt || amt <= 0 || amt > state.balance) return toast("Invalid amount");
         if (state.withdrawnToday + amt > activeTier.cap) return toast("Daily tier cap reached");
         if (state.globalTonToday + estTon > getGlobalTonCap()) return toast("Global pool cap reached");
-        state.balance -= amt; state.withdrawnToday += amt; state.globalTonToday += estTon;
-        state.withdrawHistory.unshift({ amount: amt, status: "Queued", time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) });
-        saveState(); render(); toast(`Queued ${amt.toLocaleString()} $MEOW`);
+
+        try {
+          if (API_BASE && state.walletAddress) {
+            const resp = await apiPost("/api/withdraw", { wallet: state.walletAddress, amount: amt, lpProfile: state.lpProfile });
+            if (typeof resp.remainingBalance === "number") state.balance = resp.remainingBalance;
+            else state.balance -= amt;
+          } else {
+            state.balance -= amt;
+          }
+          state.withdrawnToday += amt; state.globalTonToday += estTon;
+          state.withdrawHistory.unshift({ amount: amt, status: "Queued", time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) });
+          saveState(); render(); toast(`Queued ${amt.toLocaleString()} $MEOW`);
+        } catch (err) {
+          toast(err.message || "Withdraw rejected");
+        }
       };
 
       document.addEventListener("DOMContentLoaded", () => {
