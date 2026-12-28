@@ -7,212 +7,248 @@
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
-      --bg: #140608;
-      --surface: #220a0e;
-      --surface-2: #310e14;
-      --accent: #e11d48;
-      --accent-soft: rgba(225, 29, 72, 0.18);
-      --text: #fff5f6;
-      --muted: #d4a5ac;
-      --ok: #22c55e;
-      --warn: #f59e0b;
-      --border: rgba(255, 255, 255, 0.1);
+      --bg: #e9f2f8;
+      --surface: #ffffff;
+      --surface-2: #f4f8fb;
+      --accent: #0ea5e9;
+      --accent-soft: rgba(14, 165, 233, 0.14);
+      --text: #0f172a;
+      --muted: #64748b;
+      --ok: #16a34a;
+      --border: #dbe7f0;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: radial-gradient(circle at top, #3b0b14, var(--bg) 60%);
+      background: var(--bg);
       color: var(--text);
-      min-height: 100vh;
       padding-bottom: 84px;
     }
-    .app { max-width: 520px; margin: 0 auto; padding: 16px; }
-    .topbar {
-      display: flex; justify-content: space-between; align-items: center;
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 16px; padding: 12px 14px; margin-bottom: 14px;
-    }
-    .brand { font-weight: 800; letter-spacing: 0.4px; font-size: 16px; }
-    .pill {
-      background: var(--accent-soft); border: 1px solid rgba(225,29,72,0.45);
-      color: #ffd6de; padding: 5px 10px; border-radius: 999px; font-size: 12px;
-    }
+    .app { max-width: 520px; margin: 0 auto; padding: 14px; }
     .card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 18px; padding: 16px; margin-bottom: 12px;
-    }
-    .price-card {
-      background: linear-gradient(135deg, rgba(225, 29, 72, 0.22), var(--surface));
-      border: 1px solid rgba(225, 29, 72, 0.38);
-      border-radius: 16px; padding: 12px 14px; margin-bottom: 12px;
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-    }
-    .price-val { font-size: 17px; font-weight: 800; color: #fff; }
-    .price-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .grid-7 { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 10px; }
-    .day-box {
-      background: var(--surface-2); border: 1px solid var(--border);
-      border-radius: 12px; padding: 8px 4px; text-align: center;
-    }
-    .day-box.done { border-color: rgba(34,197,94,0.55); background: rgba(34,197,94,0.12); }
-    .day-box.current { border-color: var(--accent); box-shadow: 0 0 0 1px rgba(225,29,72,0.4); }
-    .day-box .d { font-size: 10px; color: var(--muted); }
-    .day-box .r { font-size: 11px; font-weight: 800; margin-top: 3px; }
-    .stat {
-      background: var(--surface-2); border: 1px solid var(--border);
-      border-radius: 14px; padding: 12px;
-    }
-    .stat .k { font-size: 11px; color: var(--muted); }
-    .stat .v { font-size: 16px; font-weight: 700; margin-top: 4px; }
-    .btn {
-      width: 100%; border: 0; border-radius: 14px; padding: 12px 14px;
-      font-weight: 700; font-size: 14px; cursor: pointer;
-      background: var(--accent); color: #fff;
-    }
-    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-    .btn-ghost {
-      background: var(--surface-2); color: var(--text);
-      border: 1px solid var(--border); width: auto; padding: 8px 12px; font-size: 12px;
-      border-radius: 10px; cursor: pointer; font-weight: 600;
-    }
-    .btn-chart {
-      background: rgba(255,255,255,0.08); color: #fff;
-      border: 1px solid rgba(255,255,255,0.22);
-      padding: 8px 12px; border-radius: 10px; font-size: 12px; font-weight: 700;
-      cursor: pointer; white-space: nowrap; text-decoration: none;
-      display: inline-flex; align-items: center; gap: 5px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 12px;
     }
     .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .muted { color: var(--muted); font-size: 12px; line-height: 1.5; }
-    .badge { padding: 3px 8px; border-radius: 8px; font-size: 11px; font-weight: 700; }
-    .badge-ok { background: rgba(34,197,94,0.18); color: #86efac; }
-    .badge-warn { background: rgba(245,158,11,0.18); color: #fcd34d; }
+    .muted { color: var(--muted); font-size: 12px; line-height: 1.45; }
+    .pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .btn {
+      width: 100%;
+      border: 0;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-ghost {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .coin-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin: 10px 0;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .lvl-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px;
+    }
+    .lvl-card.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .grid-7 { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 10px; }
+    .day-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 3px;
+      text-align: center;
+      font-size: 11px;
+    }
+    .day-box.done { border-color: var(--ok); background: rgba(22, 163, 74, 0.12); }
+    .day-box.current { border-color: var(--accent); font-weight: 800; }
+    .task-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 11px; border-radius: 12px; background: var(--surface-2);
+      border: 1px solid var(--border); margin-bottom: 8px;
+    }
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
     .nav {
       position: fixed; bottom: 0; left: 0; right: 0;
-      background: rgba(20, 6, 8, 0.94); backdrop-filter: blur(10px);
-      border-top: 1px solid var(--border);
+      background: #fff; border-top: 1px solid var(--border);
     }
     .nav-inner {
       max-width: 520px; margin: 0 auto;
-      display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px;
+      display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px 4px;
     }
     .nav button {
       background: transparent; border: 0; color: var(--muted);
-      padding: 8px 4px; border-radius: 12px; font-size: 12px; font-weight: 600; cursor: pointer;
+      padding: 7px 2px; border-radius: 10px; font-size: 11px; font-weight: 700; cursor: pointer;
     }
-    .nav button.active { background: var(--accent-soft); color: #fff; }
-    .task-item {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 12px; border-radius: 14px; background: var(--surface-2);
-      border: 1px solid var(--border); margin-bottom: 8px;
+    .nav button.active { color: var(--accent); background: var(--accent-soft); }
+    input {
+      width: 100%; padding: 10px 12px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
     }
     .toast {
-      position: fixed; top: 14px; left: 50%; transform: translateX(-50%);
-      background: #2b0910; border: 1px solid rgba(255,255,255,0.22);
-      color: #fff; padding: 10px 14px; border-radius: 12px; font-size: 13px;
-      display: none; z-index: 999; max-width: 92vw;
+      position: fixed; top: 12px; left: 50%; transform: translateX(-50%);
+      background: #0f172a; color: #fff; padding: 9px 14px; border-radius: 10px;
+      font-size: 12px; display: none; z-index: 999;
     }
-    code { word-break: break-all; color: #fecdd3; font-size: 11px; }
+    code { word-break: break-all; font-size: 11px; }
   </style>
 </head>
 <body>
   <div id="toast" class="toast"></div>
   <div class="app">
-    <div class="topbar">
+    <div class="card row">
       <div>
-        <div class="brand">MEOW COMPANY</div>
-        <div class="muted">24h Shift Tycoon • 10M $MEOW</div>
+        <div style="font-weight:800;font-size:16px">Meow Company</div>
+        <div class="muted">TON network • 10M $MEOW</div>
       </div>
       <div class="row">
-        <button class="btn-ghost" id="lpProfileBtn" type="button">Pool: 20 TON</button>
-        <span class="pill" id="tierPill">Tier 0</span>
+        <button class="btn-ghost" id="lpToggleBtn" type="button">Pool: 20 TON</button>
+        <span class="pill" id="headerLevel">Level 1</span>
       </div>
     </div>
 
-    <!-- MINING -->
-    <section id="tab-mining" class="tab-panel active">
-      <div class="price-card">
-        <div>
-          <div class="muted" style="font-size:11px">$MEOW Live Price</div>
-          <div class="price-val" id="homePriceTon">0.000025 TON</div>
-          <div class="price-sub" id="homePriceUsd">Source: Ref Pool Price</div>
+    <!-- MINE -->
+    <section id="tab-mine" class="tab-panel active">
+      <div class="card">
+        <div class="row">
+          <div>
+            <div class="muted">$MEOW Live Price</div>
+            <div style="font-weight:800;font-size:16px" id="priceTonText">0.000025 TON</div>
+            <div class="muted" id="priceUsdText">Ref Pool Price</div>
+          </div>
+          <button class="btn-ghost" id="chartBtn" type="button">📈 Live Chart</button>
         </div>
-        <button class="btn-chart" type="button" data-open-chart>📈 Live Chart</button>
+      </div>
+
+      <div class="card">
+        <div class="row">
+          <div style="font-weight:800;font-size:20px" id="mineBalanceText">0 $MEOW</div>
+          <span class="pill" id="dailyRateText">0 / Day</span>
+        </div>
+
+        <div class="coin-stage">
+          <!-- Simple clean MEOW coin emblem replacing the fan -->
+          <svg width="118" height="118" viewBox="0 0 120 120" aria-label="MEOW coin">
+            <defs>
+              <linearGradient id="coinGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#38bdf8" />
+                <stop offset="100%" stop-color="#0284c7" />
+              </linearGradient>
+            </defs>
+            <circle cx="60" cy="60" r="54" fill="url(#coinGrad)" stroke="#e0f2fe" stroke-width="5" />
+            <circle cx="60" cy="60" r="43" fill="#f8fafc" />
+            <path d="M36 46 L44 28 L55 41 Q60 39 65 41 L76 28 L84 46 Q88 64 76 76 Q60 86 44 76 Q32 64 36 46 Z" fill="#0f172a" />
+            <circle cx="51" cy="57" r="3.5" fill="#38bdf8" />
+            <circle cx="69" cy="57" r="3.5" fill="#38bdf8" />
+            <text x="60" y="101" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">MEOW</text>
+          </svg>
+          <div class="muted" style="margin-top:8px" id="shiftStatusText">24h Shift Ready</div>
+        </div>
+
+        <div class="grid-2">
+          <button class="btn" id="startShiftBtn" type="button">Start 24h Shift</button>
+          <button class="btn" id="claimShiftBtn" type="button">Claim Shift</button>
+        </div>
+        <div class="muted" style="margin-top:8px" id="nextLevelHint"></div>
+      </div>
+    </section>
+
+    <!-- MARKET (Hold -> Mining Level + 1000-Level Chart) -->
+    <section id="tab-market" class="tab-panel">
+      <div class="card">
+        <div class="row">
+          <div>
+            <div class="muted">Wallet Holding ($MEOW)</div>
+            <div style="font-weight:800;font-size:20px" id="marketHoldingText">0</div>
+          </div>
+          <span class="pill" id="marketLevelBadge">Lv 1</span>
+        </div>
+        <div class="muted" style="margin:6px 0">
+          Mining level scales directly with your $MEOW holding (1 to 1,000).
+        </div>
+        <div class="row" style="margin-top:8px">
+          <input id="holdInput" type="number" min="0" max="10000000" placeholder="Set holding e.g. 25000" />
+          <button class="btn-ghost" id="applyHoldBtn" type="button">Update</button>
+        </div>
       </div>
 
       <div class="card">
         <div class="row">
           <div>
-            <div class="muted">Pending Shift Reward</div>
-            <div style="font-size:26px;font-weight:800" id="pendingMeow">0 $MEOW</div>
+            <div style="font-weight:800">Levels Chart (1–1,000)</div>
+            <div class="muted" id="levelRangeLabel">Levels 1–20 of 1,000</div>
           </div>
-          <span class="badge badge-warn" id="shiftStatus">IDLE</span>
+          <div class="row">
+            <button class="btn-ghost" id="jumpMyLevelBtn" type="button">My Lv</button>
+            <button class="btn-ghost" id="prevPageBtn" type="button">Prev</button>
+            <button class="btn-ghost" id="nextPageBtn" type="button">Next</button>
+          </div>
         </div>
-        <div class="muted" style="margin-top:8px" id="shiftTimer">Next shift ready to start.</div>
-        <div class="grid-2" style="margin-top:12px">
-          <button class="btn" id="startShiftBtn" type="button">Start 24h Shift</button>
-          <button class="btn" id="claimShiftBtn" type="button">Ad + Claim</button>
-        </div>
-      </div>
-
-      <div class="grid-2">
-        <div class="stat"><div class="k">Claimable Balance</div><div class="v" id="balanceMeow">0</div></div>
-        <div class="stat"><div class="k">Wallet Holding</div><div class="v" id="holdingMeow">0</div></div>
-        <div class="stat"><div class="k">Daily Tier Cap</div><div class="v" id="tierCapVal">0</div></div>
-        <div class="stat"><div class="k">Global Daily Pool Cap</div><div class="v" id="globalCapVal">0 TON</div></div>
+        <div class="grid-2" id="levelsGrid" style="margin-top:10px"></div>
       </div>
     </section>
 
-    <!-- EARN -->
-    <section id="tab-earn" class="tab-panel">
-      <div class="card">
-        <h3 style="margin:0 0 6px">Tokenomics &amp; LP Strategy</h3>
-        <p class="muted" style="margin:0 0 12px">
-          Token-gated $MEOW model with 24h shifts (no tap/energy). Reinvest LP depth before doing buyback &amp; burn.
-        </p>
-        <div class="grid-2">
-          <div class="stat"><div class="k">Target Supply</div><div class="v">10,000,000</div></div>
-          <div class="stat"><div class="k">Min Hold Gate</div><div class="v">5,000 $MEOW</div></div>
-          <div class="stat"><div class="k">LP Allocation</div><div class="v">2M–3M $MEOW</div></div>
-          <div class="stat"><div class="k">Circuit Breaker</div><div class="v" id="breakerState">ARMED</div></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TASKS (صفحه کوئست‌ها) -->
-    <section id="tab-tasks" class="tab-panel">
+    <!-- TASK (Daily Quests + Tasks) -->
+    <section id="tab-task" class="tab-panel">
       <div class="card">
         <div class="row">
-          <h3 style="margin:0">Daily Quests (7-Day Streak)</h3>
-          <span class="badge badge-ok" id="streakBadge">Day 1 / 7</span>
+          <div style="font-weight:800">Daily Quests (7-Day Streak)</div>
+          <span class="pill" id="streakText">Day 1 / 7</span>
         </div>
-        <p class="muted" style="margin:6px 0 0">
-          Escalating rewards (150 → 1,500 $MEOW). Missing a full day resets the streak.
-        </p>
-        <div class="grid-7" id="dailyQuestGrid"></div>
-        <button class="btn" id="claimDailyQuestBtn" type="button" style="margin-top:12px">
-          Claim Daily Quest
-        </button>
+        <div class="grid-7" id="dailyGrid"></div>
+        <button class="btn" id="claimDailyBtn" type="button" style="margin-top:10px">Claim Daily Quest</button>
       </div>
 
       <div class="card">
-        <h3 style="margin:0 0 10px">Sponsored &amp; Shift Tasks</h3>
-        <div id="tasksList"></div>
+        <div style="font-weight:800;margin-bottom:8px">Tasks</div>
+        <div id="tasksContainer"></div>
       </div>
     </section>
 
     <!-- FRIENDS -->
     <section id="tab-friends" class="tab-panel">
       <div class="card">
-        <h3 style="margin:0 0 6px">Referral Boost</h3>
-        <p class="muted">Earn +10% shift bonus from active referrals once they complete a 24h shift.</p>
-        <div class="stat" style="margin-bottom:10px">
-          <div class="k">Referrals Count</div>
-          <div class="v" id="refCount">0</div>
+        <div style="font-weight:800">Referrals</div>
+        <div class="muted" style="margin:4px 0 10px">Earn +10% shift bonus from active friends.</div>
+        <div class="row" style="margin-bottom:10px">
+          <span class="muted">Total referrals</span>
+          <strong id="refCountText">0</strong>
         </div>
         <button class="btn" id="copyRefBtn" type="button">Copy Invite Link</button>
       </div>
@@ -220,45 +256,35 @@
 
     <!-- WALLET -->
     <section id="tab-wallet" class="tab-panel">
-      <div class="price-card">
-        <div>
-          <div class="muted" style="font-size:11px">$MEOW Live Price</div>
-          <div class="price-val" id="walletPriceTon">0.000025 TON</div>
-          <div class="price-sub" id="walletPriceUsd">Source: Ref Pool Price</div>
+      <div class="card">
+        <div class="row">
+          <div>
+            <div class="muted">$MEOW Live Price</div>
+            <div style="font-weight:800;font-size:16px" id="walletPriceTon">0.000025 TON</div>
+            <div class="muted" id="walletPriceUsd">Ref Pool Price</div>
+          </div>
+          <button class="btn-ghost" id="chartBtnWallet" type="button">📈 Live Chart</button>
         </div>
-        <button class="btn-chart" type="button" data-open-chart>📈 Live Chart</button>
       </div>
 
       <div class="card">
-        <div class="row">
-          <h3 style="margin:0">Wallet &amp; Tiered Withdraw</h3>
-          <span class="badge badge-ok" id="gateBadge">LOCKED</span>
-        </div>
-        <p class="muted" style="margin:8px 0">
+        <div style="font-weight:800;margin-bottom:6px">Wallet &amp; Daily Withdraw</div>
+        <div class="muted">
           Jetton: <code>EQCIivl3ugME2kT3msKVIivwlLPOKBj_NDaooLMNeR_EeoXo</code><br/>
           Treasury: <code>UQCSXoE_j25u6t2xnB4KFhyoEFS-71-CevTJ5H2V2m06QpML</code>
-        </p>
-
-        <div class="grid-2" style="margin-bottom:10px">
-          <button class="btn-ghost" id="simHoldBtn" type="button">Sim Hold: 15k $MEOW</button>
-          <button class="btn-ghost" id="toggleBreakerBtn" type="button">Toggle Volatility</button>
         </div>
-
-        <label class="muted" for="withdrawInput">Withdraw Amount ($MEOW)</label>
-        <input id="withdrawInput" type="number" min="1" placeholder="e.g. 2500"
-          style="width:100%;margin:6px 0 6px;padding:11px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);color:#fff" />
-        <div class="muted" id="withdrawEstTon" style="margin-bottom:10px">Estimated value: 0 TON</div>
-        <button class="btn" id="withdrawBtn" type="button">Request Daily Payout</button>
-        <div class="muted" id="withdrawHint" style="margin-top:8px"></div>
+        <input id="withdrawInput" type="number" min="1" placeholder="Amount in $MEOW (min hold 5,000)" style="margin-top:10px" />
+        <button class="btn" id="withdrawBtn" type="button" style="margin-top:8px">Request Payout</button>
+        <div class="muted" id="withdrawStatus" style="margin-top:8px"></div>
       </div>
     </section>
   </div>
 
   <nav class="nav">
     <div class="nav-inner">
-      <button type="button" data-tab="mining" class="active">Mining</button>
-      <button type="button" data-tab="earn">Earn</button>
-      <button type="button" data-tab="tasks">Tasks</button>
+      <button type="button" data-tab="mine" class="active">Mine</button>
+      <button type="button" data-tab="market">Market</button>
+      <button type="button" data-tab="task">Task</button>
       <button type="button" data-tab="friends">Friends</button>
       <button type="button" data-tab="wallet">Wallet</button>
     </div>
@@ -266,60 +292,36 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = "meow_company_state_v4";
-      const JETTON_ADDRESS = "EQCIivl3ugME2kT3msKVIivwlLPOKBj_NDaooLMNeR_EeoXo";
-      const CHART_URL = `https://www.geckoterminal.com/ton/tokens/${JETTON_ADDRESS}`;
-      const SHIFT_MS = 24 * 60 * 60 * 1000;
+      const STORAGE_KEY = "meow_company_1000lv_v1";
+      const JETTON = "EQCIivl3ugME2kT3msKVIivwlLPOKBj_NDaooLMNeR_EeoXo";
+      const CHART_URL = `https://www.geckoterminal.com/ton/tokens/${JETTON}`;
+      const MAX_LEVEL = 1000;
+      const PAGE_SIZE = 20;
       const MIN_HOLD = 5000;
-
-      const DAILY_QUEST_REWARDS = [150, 220, 320, 450, 650, 900, 1500];
+      const SHIFT_MS = 24 * 60 * 60 * 1000;
+      const DAILY_QUESTS = [150, 220, 320, 450, 650, 900, 1500];
+      const TASKS = [
+        { id: "ch", title: "Join Meow Company Channel", reward: 400 },
+        { id: "ad", title: "Watch Sponsored Partner Ad", reward: 250 },
+        { id: "lp", title: "Check $MEOW Pool on STON.fi", reward: 500 }
+      ];
 
       let livePriceTon = 0.000025;
       let livePriceUsd = null;
       let priceSource = "Ref Pool Price";
-
-      const LP_PROFILES = {
-        20: {
-          lpTon: 20,
-          globalDailyTonCap: 1.5,
-          tiers: [
-            { minHold: 0, label: "Tier 0", dailyCap: 0 },
-            { minHold: 5000, label: "Tier 1", dailyCap: 1500 },
-            { minHold: 15000, label: "Tier 2", dailyCap: 5000 },
-            { minHold: 50000, label: "Tier 3", dailyCap: 12000 }
-          ]
-        },
-        50: {
-          lpTon: 50,
-          globalDailyTonCap: 3.75,
-          tiers: [
-            { minHold: 0, label: "Tier 0", dailyCap: 0 },
-            { minHold: 5000, label: "Tier 1", dailyCap: 3750 },
-            { minHold: 15000, label: "Tier 2", dailyCap: 12500 },
-            { minHold: 50000, label: "Tier 3", dailyCap: 30000 }
-          ]
-        }
-      };
-
-      const TASKS = [
-        { id: "tg_ann", title: "Join Meow Company Channel", reward: 400 },
-        { id: "ad_boost", title: "Watch Sponsored Partner Ad", reward: 250 },
-        { id: "lp_check", title: "Verify $MEOW Pool on STON.fi", reward: 500 }
-      ];
+      let levelPage = 0;
 
       const defaultState = {
         lpProfile: 20,
-        holdingMeow: 0,
-        balanceMeow: 1200,
+        holding: 0,
+        balance: 1200,
         shiftStartMs: null,
-        shiftReward: 1800,
-        withdrawnTodayMeow: 0,
-        globalWithdrawnTodayTon: 0,
-        lastDayKey: new Date().toISOString().slice(0, 10),
-        questStreakIndex: 0,
-        questClaimedDayKey: null,
-        highVolatilityPause: false,
-        refCount: 0,
+        withdrawnToday: 0,
+        globalTonToday: 0,
+        dayKey: new Date().toISOString().slice(0, 10),
+        questIdx: 0,
+        questDayKey: null,
+        refs: 0,
         tasksDone: {}
       };
 
@@ -327,361 +329,274 @@
 
       function loadState() {
         try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return { ...defaultState };
-          return { ...defaultState, ...JSON.parse(raw) };
+          return { ...defaultState, ...(JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}) };
         } catch (_) {
           return { ...defaultState };
         }
       }
-
       function saveState() {
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
       }
-
       function toast(msg) {
         const el = document.getElementById("toast");
-        if (!el) return;
         el.textContent = msg;
         el.style.display = "block";
         clearTimeout(toast._t);
-        toast._t = setTimeout(() => { el.style.display = "none"; }, 2600);
+        toast._t = setTimeout(() => { el.style.display = "none"; }, 2400);
+      }
+
+      // 1000-level curve derived from holding
+      function holdForLevel(lv) {
+        if (lv <= 1) return 0;
+        return Math.round(500 * Math.pow(lv - 1, 1.38));
+      }
+      function getLevelFromHolding(holding) {
+        let lv = 1;
+        for (let i = 2; i <= MAX_LEVEL; i++) {
+          if (holding >= holdForLevel(i)) lv = i;
+          else break;
+        }
+        return lv;
+      }
+      function dailyRewardForLevel(lv) {
+        return Math.round(120 * Math.pow(lv, 0.85));
+      }
+      function getTierDailyCap(lv) {
+        const base = state.lpProfile === 50 ? 2500 : 1200;
+        return Math.round(base * (1 + lv / 250));
+      }
+      function getGlobalTonCap() {
+        return state.lpProfile === 50 ? 3.75 : 1.5;
+      }
+
+      function resetDay() {
+        const today = new Date().toISOString().slice(0, 10);
+        if (state.dayKey !== today) {
+          state.dayKey = today;
+          state.withdrawnToday = 0;
+          state.globalTonToday = 0;
+        }
       }
 
       function openChart() {
         try {
-          if (window.Telegram?.WebApp?.openLink) {
-            window.Telegram.WebApp.openLink(CHART_URL);
-            return;
-          }
+          if (window.Telegram?.WebApp?.openLink) return window.Telegram.WebApp.openLink(CHART_URL);
         } catch (_) {}
         window.open(CHART_URL, "_blank", "noopener,noreferrer");
       }
 
-      function getDayDiff(prevKey, todayKey) {
-        if (!prevKey) return 0;
-        const a = new Date(prevKey + "T00:00:00Z").getTime();
-        const b = new Date(todayKey + "T00:00:00Z").getTime();
-        return Math.round((b - a) / 86400000);
-      }
-
-      async function fetchLivePrice() {
+      async function fetchPrice() {
         try {
-          const res = await fetch(`https://api.ston.fi/v1/assets/${JETTON_ADDRESS}`);
-          if (!res.ok) throw new Error("API error");
-          const data = await res.json();
-          const usd = parseFloat(data?.asset?.dex_usd_price || data?.asset?.third_party_usd_price || "0");
+          const r = await fetch(`https://api.ston.fi/v1/assets/${JETTON}`);
+          if (!r.ok) return;
+          const d = await r.json();
+          const usd = parseFloat(d?.asset?.dex_usd_price || "0");
           if (usd > 0) {
             livePriceUsd = usd;
-            const tonRes = await fetch("https://api.ston.fi/v1/assets/EQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAM9c");
-            if (tonRes.ok) {
-              const tonData = await tonRes.json();
-              const tonUsd = parseFloat(tonData?.asset?.dex_usd_price || "0");
-              if (tonUsd > 0) livePriceTon = usd / tonUsd;
-            }
             priceSource = "Live • STON.fi";
-            renderPrice();
-            return;
+            render();
           }
         } catch (_) {}
-        priceSource = "Ref Pool Price";
-        renderPrice();
       }
 
-      function renderPrice() {
-        const tonStr = `${livePriceTon.toFixed(6).replace(/0+$/, "").replace(/\.$/, "")} TON`;
-        const usdStr = livePriceUsd
-          ? `≈ $${livePriceUsd.toFixed(6)} • ${priceSource}`
-          : `Source: ${priceSource}`;
-
-        document.getElementById("homePriceTon").textContent = tonStr;
-        document.getElementById("homePriceUsd").textContent = usdStr;
-        document.getElementById("walletPriceTon").textContent = tonStr;
-        document.getElementById("walletPriceUsd").textContent = usdStr;
-        updateWithdrawEstimate();
-      }
-
-      function updateWithdrawEstimate() {
-        const amt = Number(document.getElementById("withdrawInput")?.value || 0);
-        const el = document.getElementById("withdrawEstTon");
-        if (!el) return;
-        if (!Number.isFinite(amt) || amt <= 0) {
-          el.textContent = "Estimated value: 0 TON";
-          return;
-        }
-        const estTon = amt * livePriceTon;
-        const estUsd = livePriceUsd ? ` (≈ $${(amt * livePriceUsd).toFixed(4)})` : "";
-        el.textContent = `Estimated value: ${estTon.toFixed(4)} TON${estUsd}`;
-      }
-
-      function resetDayIfNeeded() {
-        const today = new Date().toISOString().slice(0, 10);
-        if (state.lastDayKey !== today) {
-          const diff = getDayDiff(state.lastDayKey, today);
-          if (diff > 1 && state.questClaimedDayKey !== state.lastDayKey) {
-            state.questStreakIndex = 0;
-          }
-          state.lastDayKey = today;
-          state.withdrawnTodayMeow = 0;
-          state.globalWithdrawnTodayTon = 0;
-        }
-      }
-
-      function renderDailyQuests() {
-        const today = new Date().toISOString().slice(0, 10);
-        const claimedToday = state.questClaimedDayKey === today;
-        const grid = document.getElementById("dailyQuestGrid");
-        const btn = document.getElementById("claimDailyQuestBtn");
-        const badge = document.getElementById("streakBadge");
-        if (!grid || !btn || !badge) return;
-
-        badge.textContent = `Day ${state.questStreakIndex + 1} / 7`;
+      function renderLevels(currentLv) {
+        const start = levelPage * PAGE_SIZE + 1;
+        const end = Math.min(MAX_LEVEL, start + PAGE_SIZE - 1);
+        document.getElementById("levelRangeLabel").textContent = `Levels ${start}–${end} of ${MAX_LEVEL}`;
+        const grid = document.getElementById("levelsGrid");
         grid.innerHTML = "";
-        DAILY_QUEST_REWARDS.forEach((reward, idx) => {
-          const isDone = idx < state.questStreakIndex || (idx === state.questStreakIndex && claimedToday);
-          const isCurrent = idx === state.questStreakIndex && !claimedToday;
-          const box = document.createElement("div");
-          box.className = "day-box" + (isDone ? " done" : "") + (isCurrent ? " current" : "");
-          box.innerHTML = `<div class="d">D${idx + 1}</div><div class="r">${reward}</div>`;
-          grid.appendChild(box);
-        });
-
-        const nextReward = DAILY_QUEST_REWARDS[state.questStreakIndex] || DAILY_QUEST_REWARDS[0];
-        btn.disabled = claimedToday;
-        btn.textContent = claimedToday
-          ? "Claimed Today • Come Back Tomorrow"
-          : `Ad + Claim Day ${state.questStreakIndex + 1} (+${nextReward} $MEOW)`;
-      }
-
-      function getTier(holding) {
-        const tiers = LP_PROFILES[state.lpProfile].tiers;
-        let current = tiers[0];
-        for (const t of tiers) {
-          if (holding >= t.minHold) current = t;
-        }
-        return current;
-      }
-
-      async function playRewardedAdHook(placement) {
-        return new Promise((resolve) => {
-          toast("Playing rewarded ad (" + placement + ")...");
-          setTimeout(() => resolve(true), 600);
-        });
-      }
-
-      function renderTasks() {
-        const wrap = document.getElementById("tasksList");
-        if (!wrap) return;
-        wrap.innerHTML = "";
-        TASKS.forEach((task) => {
-          const done = Boolean(state.tasksDone[task.id]);
-          const row = document.createElement("div");
-          row.className = "task-item";
-          row.innerHTML = `
-            <div>
-              <div style="font-weight:700;font-size:13px">${task.title}</div>
-              <div class="muted">+${task.reward} $MEOW</div>
-            </div>
-            <button class="btn-ghost" type="button" ${done ? "disabled" : ""}>
-              ${done ? "Claimed" : "Claim"}
-            </button>
+        for (let lv = start; lv <= end; lv++) {
+          const req = holdForLevel(lv);
+          const rew = dailyRewardForLevel(lv);
+          const div = document.createElement("div");
+          div.className = "lvl-card" + (lv === currentLv ? " active" : "");
+          div.innerHTML = `
+            <div class="row"><strong>Lv ${lv}</strong><span class="muted">${rew}/d</span></div>
+            <div class="muted" style="margin-top:4px">Hold: ${req.toLocaleString()}</div>
           `;
-          row.querySelector("button").addEventListener("click", async () => {
-            const ok = await playRewardedAdHook("task_" + task.id);
-            if (!ok) return;
-            state.tasksDone[task.id] = true;
-            state.balanceMeow += task.reward;
-            saveState();
-            render();
-            toast("+" + task.reward + " $MEOW credited");
-          });
-          wrap.appendChild(row);
-        });
+          grid.appendChild(div);
+        }
       }
 
       function render() {
-        resetDayIfNeeded();
-        const profile = LP_PROFILES[state.lpProfile];
-        const tier = getTier(state.holdingMeow);
+        resetDay();
+        const lv = getLevelFromHolding(state.holding);
+        const dailyRew = dailyRewardForLevel(lv);
+        const nextReq = lv < MAX_LEVEL ? holdForLevel(lv + 1) : null;
+
+        document.getElementById("lpToggleBtn").textContent = `Pool: ${state.lpProfile} TON`;
+        document.getElementById("headerLevel").textContent = `Level ${lv}`;
+        document.getElementById("mineBalanceText").textContent = `${state.balance.toLocaleString()} $MEOW`;
+        document.getElementById("dailyRateText").textContent = `${dailyRew.toLocaleString()} / Day`;
+        document.getElementById("nextLevelHint").textContent = nextReq
+          ? `Next Lv ${lv + 1}: hold ${nextReq.toLocaleString()} $MEOW`
+          : "Max Level 1,000 reached";
+
         const now = Date.now();
         const hasShift = Boolean(state.shiftStartMs);
-        const elapsed = hasShift ? now - state.shiftStartMs : 0;
-        const ready = hasShift && elapsed >= SHIFT_MS;
-        const pending = hasShift ? Math.min(state.shiftReward, Math.floor((elapsed / SHIFT_MS) * state.shiftReward)) : 0;
-
-        document.getElementById("lpProfileBtn").textContent = `Pool: ${state.lpProfile} TON`;
-        document.getElementById("tierPill").textContent = tier.label;
-        document.getElementById("pendingMeow").textContent = `${pending.toLocaleString()} $MEOW`;
-        document.getElementById("shiftStatus").textContent = ready ? "READY" : hasShift ? "ACTIVE" : "IDLE";
-        document.getElementById("shiftStatus").className = "badge " + (ready ? "badge-ok" : "badge-warn");
-
-        if (!hasShift) {
-          document.getElementById("shiftTimer").textContent = "Start a 24h mining shift to accumulate $MEOW.";
-        } else if (ready) {
-          document.getElementById("shiftTimer").textContent = "24h shift complete! Watch ad & claim.";
-        } else {
-          const remMs = SHIFT_MS - elapsed;
-          const h = Math.floor(remMs / 3600000);
-          const m = Math.floor((remMs % 3600000) / 60000);
-          document.getElementById("shiftTimer").textContent = `Remaining: ${h}h ${m}m`;
-        }
-
+        const ready = hasShift && (now - state.shiftStartMs >= SHIFT_MS);
+        document.getElementById("shiftStatusText").textContent = ready
+          ? "24h Shift Ready to Claim"
+          : hasShift ? "Mining Shift Active..." : "24h Shift Ready";
         document.getElementById("startShiftBtn").disabled = hasShift && !ready;
         document.getElementById("claimShiftBtn").disabled = !ready;
 
-        document.getElementById("balanceMeow").textContent = state.balanceMeow.toLocaleString();
-        document.getElementById("holdingMeow").textContent = state.holdingMeow.toLocaleString();
-        document.getElementById("tierCapVal").textContent = tier.dailyCap.toLocaleString();
-        document.getElementById("globalCapVal").textContent = `${profile.globalDailyTonCap} TON`;
-        document.getElementById("breakerState").textContent = state.highVolatilityPause ? "PAUSED (T1)" : "ARMED";
-        document.getElementById("refCount").textContent = String(state.refCount);
+        const priceStr = `${livePriceTon} TON`;
+        const usdStr = livePriceUsd ? `≈ $${livePriceUsd.toFixed(6)} • ${priceSource}` : priceSource;
+        document.getElementById("priceTonText").textContent = priceStr;
+        document.getElementById("priceUsdText").textContent = usdStr;
+        document.getElementById("walletPriceTon").textContent = priceStr;
+        document.getElementById("walletPriceUsd").textContent = usdStr;
 
-        const unlocked = state.holdingMeow >= MIN_HOLD;
-        const gateBadge = document.getElementById("gateBadge");
-        gateBadge.textContent = unlocked ? `UNLOCKED (${tier.label})` : "LOCKED (<5k)";
-        gateBadge.className = "badge " + (unlocked ? "badge-ok" : "badge-warn");
+        document.getElementById("marketHoldingText").textContent = state.holding.toLocaleString();
+        document.getElementById("marketLevelBadge").textContent = `Lv ${lv}`;
+        renderLevels(lv);
 
-        const effectiveCap = state.highVolatilityPause
-          ? profile.tiers[1].dailyCap
-          : tier.dailyCap;
-        const remainingCap = Math.max(0, effectiveCap - state.withdrawnTodayMeow);
-        document.getElementById("withdrawHint").textContent =
-          `Remaining today: ${remainingCap.toLocaleString()} $MEOW | Pool global cap used: ${state.globalWithdrawnTodayTon.toFixed(3)} / ${profile.globalDailyTonCap} TON`;
+        const today = new Date().toISOString().slice(0, 10);
+        const claimedDaily = state.questDayKey === today;
+        document.getElementById("streakText").textContent = `Day ${state.questIdx + 1} / 7`;
+        const dg = document.getElementById("dailyGrid");
+        dg.innerHTML = "";
+        DAILY_QUESTS.forEach((r, i) => {
+          const box = document.createElement("div");
+          box.className = "day-box" + (i < state.questIdx ? " done" : "") + (i === state.questIdx && !claimedDaily ? " current" : "");
+          box.innerHTML = `<div class="muted">D${i + 1}</div><div>${r}</div>`;
+          dg.appendChild(box);
+        });
+        const cdBtn = document.getElementById("claimDailyBtn");
+        cdBtn.disabled = claimedDaily;
+        cdBtn.textContent = claimedDaily
+          ? "Claimed Today"
+          : `Claim Day ${state.questIdx + 1} (+${DAILY_QUESTS[state.questIdx]} $MEOW)`;
 
-        renderPrice();
-        renderDailyQuests();
-        renderTasks();
+        const tc = document.getElementById("tasksContainer");
+        tc.innerHTML = "";
+        TASKS.forEach((t) => {
+          const done = Boolean(state.tasksDone[t.id]);
+          const row = document.createElement("div");
+          row.className = "task-item";
+          row.innerHTML = `<div><div style="font-weight:700;font-size:13px">${t.title}</div><div class="muted">+${t.reward} $MEOW</div></div>`;
+          const btn = document.createElement("button");
+          btn.className = "btn-ghost";
+          btn.textContent = done ? "Claimed" : "Claim";
+          btn.disabled = done;
+          btn.onclick = () => {
+            state.tasksDone[t.id] = true;
+            state.balance += t.reward;
+            saveState();
+            render();
+            toast(`+${t.reward} $MEOW`);
+          };
+          row.appendChild(btn);
+          tc.appendChild(row);
+        });
+
+        document.getElementById("refCountText").textContent = String(state.refs);
+        const cap = getTierDailyCap(lv);
+        const rem = Math.max(0, cap - state.withdrawnToday);
+        document.getElementById("withdrawStatus").textContent =
+          `Min hold: ${MIN_HOLD.toLocaleString()} | Remaining today: ${rem.toLocaleString()} $MEOW | Pool cap: ${state.globalTonToday.toFixed(3)} / ${getGlobalTonCap()} TON`;
       }
 
-      function bindEvents() {
-        document.querySelectorAll("[data-open-chart]").forEach((btn) => {
-          btn.addEventListener("click", openChart);
-        });
+      document.querySelectorAll(".nav button").forEach((b) => {
+        b.onclick = () => {
+          document.querySelectorAll(".nav button").forEach((x) => x.classList.remove("active"));
+          document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+          b.classList.add("active");
+          document.getElementById("tab-" + b.dataset.tab).classList.add("active");
+        };
+      });
 
-        document.getElementById("withdrawInput").addEventListener("input", updateWithdrawEstimate);
+      document.getElementById("chartBtn").onclick = openChart;
+      document.getElementById("chartBtnWallet").onclick = openChart;
 
-        document.getElementById("claimDailyQuestBtn").addEventListener("click", async () => {
-          resetDayIfNeeded();
-          const today = new Date().toISOString().slice(0, 10);
-          if (state.questClaimedDayKey === today) return toast("Already claimed today's quest.");
-          const idx = state.questStreakIndex;
-          const reward = DAILY_QUEST_REWARDS[idx] || DAILY_QUEST_REWARDS[0];
-          const ok = await playRewardedAdHook("daily_quest_d" + (idx + 1));
-          if (!ok) return;
+      document.getElementById("lpToggleBtn").onclick = () => {
+        state.lpProfile = state.lpProfile === 20 ? 50 : 20;
+        saveState();
+        render();
+      };
 
-          state.balanceMeow += reward;
-          state.questClaimedDayKey = today;
-          state.questStreakIndex = (idx + 1) % DAILY_QUEST_REWARDS.length;
-          saveState();
-          render();
-          toast(`Day ${idx + 1} quest claimed: +${reward} $MEOW`);
-        });
+      document.getElementById("applyHoldBtn").onclick = () => {
+        const val = Math.max(0, Number(document.getElementById("holdInput").value || 0));
+        state.holding = val;
+        saveState();
+        render();
+        toast(`Holding updated -> Level ${getLevelFromHolding(val)}`);
+      };
 
-        document.querySelectorAll(".nav button").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const tab = btn.dataset.tab;
-            document.querySelectorAll(".nav button").forEach((b) => b.classList.remove("active"));
-            document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
-            btn.classList.add("active");
-            const panel = document.getElementById("tab-" + tab);
-            if (panel) panel.classList.add("active");
-          });
-        });
+      document.getElementById("jumpMyLevelBtn").onclick = () => {
+        levelPage = Math.floor((getLevelFromHolding(state.holding) - 1) / PAGE_SIZE);
+        render();
+      };
+      document.getElementById("prevPageBtn").onclick = () => {
+        levelPage = Math.max(0, levelPage - 1);
+        render();
+      };
+      document.getElementById("nextPageBtn").onclick = () => {
+        levelPage = Math.min(Math.floor((MAX_LEVEL - 1) / PAGE_SIZE), levelPage + 1);
+        render();
+      };
 
-        document.getElementById("lpProfileBtn").addEventListener("click", () => {
-          state.lpProfile = state.lpProfile === 20 ? 50 : 20;
-          saveState();
-          render();
-          toast("Switched LP profile to " + state.lpProfile + " TON");
-        });
+      document.getElementById("startShiftBtn").onclick = () => {
+        state.shiftStartMs = Date.now();
+        saveState();
+        render();
+        toast("24h shift started");
+      };
 
-        document.getElementById("startShiftBtn").addEventListener("click", () => {
-          state.shiftStartMs = Date.now();
-          saveState();
-          render();
-          toast("24h mining shift started");
-        });
+      document.getElementById("claimShiftBtn").onclick = () => {
+        const lv = getLevelFromHolding(state.holding);
+        const rew = dailyRewardForLevel(lv);
+        state.balance += rew;
+        state.shiftStartMs = null;
+        saveState();
+        render();
+        toast(`Claimed +${rew} $MEOW`);
+      };
 
-        document.getElementById("claimShiftBtn").addEventListener("click", async () => {
-          const ok = await playRewardedAdHook("shift_claim");
-          if (!ok) return;
-          state.balanceMeow += state.shiftReward;
-          state.shiftStartMs = null;
-          saveState();
-          render();
-          toast("Claimed +" + state.shiftReward + " $MEOW");
-        });
+      document.getElementById("claimDailyBtn").onclick = () => {
+        resetDay();
+        const today = new Date().toISOString().slice(0, 10);
+        if (state.questDayKey === today) return;
+        const rew = DAILY_QUESTS[state.questIdx];
+        state.balance += rew;
+        state.questDayKey = today;
+        state.questIdx = (state.questIdx + 1) % DAILY_QUESTS.length;
+        saveState();
+        render();
+        toast(`Daily quest +${rew} $MEOW`);
+      };
 
-        document.getElementById("copyRefBtn").addEventListener("click", () => {
-          state.refCount += 1;
-          const link = "https://t.me/MeowCompanyBot?start=ref_demo";
-          navigator.clipboard?.writeText(link).catch(() => {});
-          saveState();
-          render();
-          toast("Invite link copied");
-        });
+      document.getElementById("copyRefBtn").onclick = () => {
+        state.refs += 1;
+        navigator.clipboard?.writeText("https://t.me/MeowCompanyBot?start=ref").catch(() => {});
+        saveState();
+        render();
+        toast("Invite link copied");
+      };
 
-        const holdCycle = [0, 5000, 15000, 50000];
-        document.getElementById("simHoldBtn").addEventListener("click", () => {
-          const idx = holdCycle.indexOf(state.holdingMeow);
-          state.holdingMeow = holdCycle[(idx + 1) % holdCycle.length];
-          saveState();
-          render();
-          toast("Simulated holding: " + state.holdingMeow.toLocaleString() + " $MEOW");
-        });
-
-        document.getElementById("toggleBreakerBtn").addEventListener("click", () => {
-          state.highVolatilityPause = !state.highVolatilityPause;
-          saveState();
-          render();
-          toast(state.highVolatilityPause ? "Circuit breaker active: Tier 1 only" : "Circuit breaker normal");
-        });
-
-        document.getElementById("withdrawBtn").addEventListener("click", () => {
-          resetDayIfNeeded();
-          const profile = LP_PROFILES[state.lpProfile];
-          const tier = getTier(state.holdingMeow);
-          const amt = Number(document.getElementById("withdrawInput").value || 0);
-
-          if (state.holdingMeow < MIN_HOLD) {
-            return toast("Hold at least 5,000 $MEOW to unlock payouts.");
-          }
-          if (!Number.isFinite(amt) || amt <= 0) {
-            return toast("Enter a valid $MEOW amount.");
-          }
-          if (amt > state.balanceMeow) {
-            return toast("Insufficient claimable balance.");
-          }
-
-          const effectiveCap = state.highVolatilityPause ? profile.tiers[1].dailyCap : tier.dailyCap;
-          if (state.withdrawnTodayMeow + amt > effectiveCap) {
-            return toast("Exceeds your daily tier withdrawal cap.");
-          }
-
-          const estTon = amt * livePriceTon;
-          if (state.globalWithdrawnTodayTon + estTon > profile.globalDailyTonCap) {
-            return toast("Global daily LP payout cap reached for today.");
-          }
-
-          state.balanceMeow -= amt;
-          state.withdrawnTodayMeow += amt;
-          state.globalWithdrawnTodayTon += estTon;
-          saveState();
-          render();
-          toast(`Queued ${amt.toLocaleString()} $MEOW payout`);
-        });
-      }
+      document.getElementById("withdrawBtn").onclick = () => {
+        resetDay();
+        const amt = Number(document.getElementById("withdrawInput").value || 0);
+        const lv = getLevelFromHolding(state.holding);
+        const cap = getTierDailyCap(lv);
+        const estTon = amt * livePriceTon;
+        if (state.holding < MIN_HOLD) return toast("Hold at least 5,000 $MEOW");
+        if (!amt || amt <= 0 || amt > state.balance) return toast("Invalid amount");
+        if (state.withdrawnToday + amt > cap) return toast("Daily level cap reached");
+        if (state.globalTonToday + estTon > getGlobalTonCap()) return toast("Global pool cap reached");
+        state.balance -= amt;
+        state.withdrawnToday += amt;
+        state.globalTonToday += estTon;
+        saveState();
+        render();
+        toast(`Queued ${amt.toLocaleString()} $MEOW`);
+      };
 
       document.addEventListener("DOMContentLoaded", () => {
-        try {
-          window.Telegram?.WebApp?.ready();
-          window.Telegram?.WebApp?.expand();
-        } catch (_) {}
-        bindEvents();
+        try { window.Telegram?.WebApp?.ready(); window.Telegram?.WebApp?.expand(); } catch (_) {}
         render();
-        fetchLivePrice();
-        setInterval(render, 30000);
-        setInterval(fetchLivePrice, 60000);
+        fetchPrice();
       });
     })();
   </script>
