@@ -54,6 +54,7 @@
       background: var(--accent);
       color: #fff;
     }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
     .btn-ghost {
       background: var(--surface-2);
       color: var(--text);
@@ -69,11 +70,19 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 18px 10px;
+      padding: 14px 10px;
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 16px;
       margin: 10px 0;
+    }
+    .coin-stage img {
+      width: 100%;
+      max-height: 240px;
+      object-fit: cover;
+      object-position: center 44%;
+      border-radius: 14px;
+      border: 1px solid var(--border);
     }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .lvl-card {
@@ -135,11 +144,11 @@
     <div class="card row">
       <div>
         <div style="font-weight:800;font-size:16px">Meow Company</div>
-        <div class="muted">TON network • 10M $MEOW</div>
+        <div class="muted" id="walletHeaderSub">TON network • Wallet disconnected</div>
       </div>
       <div class="row">
-        <button class="btn-ghost" id="lpToggleBtn" type="button">Pool: 20 TON</button>
-        <span class="pill" id="headerLevel">Level 1</span>
+        <button class="btn-ghost" id="connectWalletBtn" type="button">Connect Wallet</button>
+        <span class="pill" id="headerLevel">Level 0</span>
       </div>
     </div>
 
@@ -163,22 +172,18 @@
         </div>
 
         <div class="coin-stage">
-          <!-- Simple clean MEOW coin emblem replacing the fan -->
-          <svg width="118" height="118" viewBox="0 0 120 120" aria-label="MEOW coin">
-            <defs>
-              <linearGradient id="coinGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#38bdf8" />
-                <stop offset="100%" stop-color="#0284c7" />
-              </linearGradient>
-            </defs>
-            <circle cx="60" cy="60" r="54" fill="url(#coinGrad)" stroke="#e0f2fe" stroke-width="5" />
+          <img
+            id="meowCoinImg"
+            src="./assets/meow-coin.jpg"
+            alt="Meow Company Coin"
+            onerror="this.style.display='none'; document.getElementById('coinFallbackSvg').style.display='block';"
+          />
+          <svg id="coinFallbackSvg" style="display:none" width="118" height="118" viewBox="0 0 120 120" aria-label="MEOW coin">
+            <circle cx="60" cy="60" r="54" fill="#0ea5e9" stroke="#e0f2fe" stroke-width="5" />
             <circle cx="60" cy="60" r="43" fill="#f8fafc" />
-            <path d="M36 46 L44 28 L55 41 Q60 39 65 41 L76 28 L84 46 Q88 64 76 76 Q60 86 44 76 Q32 64 36 46 Z" fill="#0f172a" />
-            <circle cx="51" cy="57" r="3.5" fill="#38bdf8" />
-            <circle cx="69" cy="57" r="3.5" fill="#38bdf8" />
-            <text x="60" y="101" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">MEOW</text>
+            <text x="60" y="66" text-anchor="middle" font-size="18" font-weight="800" fill="#0f172a">MEOW</text>
           </svg>
-          <div class="muted" style="margin-top:8px" id="shiftStatusText">24h Shift Ready</div>
+          <div class="muted" style="margin-top:8px" id="shiftStatusText">Connect wallet to auto-start mining at Level 0.</div>
         </div>
 
         <div class="grid-2">
@@ -189,7 +194,7 @@
       </div>
     </section>
 
-    <!-- MARKET (Hold -> Mining Level + 1000-Level Chart) -->
+    <!-- MARKET -->
     <section id="tab-market" class="tab-panel">
       <div class="card">
         <div class="row">
@@ -197,10 +202,10 @@
             <div class="muted">Wallet Holding ($MEOW)</div>
             <div style="font-weight:800;font-size:20px" id="marketHoldingText">0</div>
           </div>
-          <span class="pill" id="marketLevelBadge">Lv 1</span>
+          <span class="pill" id="marketLevelBadge">Lv 0</span>
         </div>
         <div class="muted" style="margin:6px 0">
-          Mining level scales directly with your $MEOW holding (1 to 1,000).
+          Connected wallets start at Level 0 and scale up to Level 1,000 as $MEOW holding increases.
         </div>
         <div class="row" style="margin-top:8px">
           <input id="holdInput" type="number" min="0" max="10000000" placeholder="Set holding e.g. 25000" />
@@ -211,8 +216,8 @@
       <div class="card">
         <div class="row">
           <div>
-            <div style="font-weight:800">Levels Chart (1–1,000)</div>
-            <div class="muted" id="levelRangeLabel">Levels 1–20 of 1,000</div>
+            <div style="font-weight:800">Levels Chart (0–1,000)</div>
+            <div class="muted" id="levelRangeLabel">Levels 0–19 of 1,000</div>
           </div>
           <div class="row">
             <button class="btn-ghost" id="jumpMyLevelBtn" type="button">My Lv</button>
@@ -224,7 +229,7 @@
       </div>
     </section>
 
-    <!-- TASK (Daily Quests + Tasks) -->
+    <!-- TASK -->
     <section id="tab-task" class="tab-panel">
       <div class="card">
         <div class="row">
@@ -268,8 +273,12 @@
       </div>
 
       <div class="card">
-        <div style="font-weight:800;margin-bottom:6px">Wallet &amp; Daily Withdraw</div>
+        <div class="row" style="margin-bottom:6px">
+          <div style="font-weight:800">Wallet &amp; Daily Withdraw</div>
+          <button class="btn-ghost" id="lpToggleBtn" type="button">Pool: 20 TON</button>
+        </div>
         <div class="muted">
+          Status: <strong id="walletConnStatus">Disconnected</strong><br/>
           Jetton: <code>EQCIivl3ugME2kT3msKVIivwlLPOKBj_NDaooLMNeR_EeoXo</code><br/>
           Treasury: <code>UQCSXoE_j25u6t2xnB4KFhyoEFS-71-CevTJ5H2V2m06QpML</code>
         </div>
@@ -292,7 +301,7 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = "meow_company_1000lv_v1";
+      const STORAGE_KEY = "meow_company_lv0_v1";
       const JETTON = "EQCIivl3ugME2kT3msKVIivwlLPOKBj_NDaooLMNeR_EeoXo";
       const CHART_URL = `https://www.geckoterminal.com/ton/tokens/${JETTON}`;
       const MAX_LEVEL = 1000;
@@ -312,9 +321,11 @@
       let levelPage = 0;
 
       const defaultState = {
+        walletConnected: false,
+        walletAddress: "",
         lpProfile: 20,
         holding: 0,
-        balance: 1200,
+        balance: 0,
         shiftStartMs: null,
         withdrawnToday: 0,
         globalTonToday: 0,
@@ -345,12 +356,15 @@
         toast._t = setTimeout(() => { el.style.display = "none"; }, 2400);
       }
 
-      // 1000-level curve derived from holding
+      // Level 0 when disconnected or holding below Lv 1 threshold
       function holdForLevel(lv) {
-        if (lv <= 1) return 0;
+        if (lv <= 0) return 0;
+        if (lv === 1) return 1;
         return Math.round(500 * Math.pow(lv - 1, 1.38));
       }
       function getLevelFromHolding(holding) {
+        if (!state.walletConnected) return 0;
+        if (holding < holdForLevel(1)) return 0;
         let lv = 1;
         for (let i = 2; i <= MAX_LEVEL; i++) {
           if (holding >= holdForLevel(i)) lv = i;
@@ -359,6 +373,8 @@
         return lv;
       }
       function dailyRewardForLevel(lv) {
+        if (!state.walletConnected) return 0;
+        if (lv === 0) return 80; // Starter Level 0 mining rate
         return Math.round(120 * Math.pow(lv, 0.85));
       }
       function getTierDailyCap(lv) {
@@ -367,6 +383,17 @@
       }
       function getGlobalTonCap() {
         return state.lpProfile === 50 ? 3.75 : 1.5;
+      }
+
+      function onWalletConnected(address) {
+        state.walletConnected = true;
+        state.walletAddress = address || "UQCSXoE...06QpML";
+        if (!state.shiftStartMs) {
+          state.shiftStartMs = Date.now(); // Auto-start mining at Level 0
+        }
+        saveState();
+        render();
+        toast("Wallet connected • Mining started at Level 0");
       }
 
       function resetDay() {
@@ -400,14 +427,14 @@
       }
 
       function renderLevels(currentLv) {
-        const start = levelPage * PAGE_SIZE + 1;
+        const start = levelPage * PAGE_SIZE;
         const end = Math.min(MAX_LEVEL, start + PAGE_SIZE - 1);
         document.getElementById("levelRangeLabel").textContent = `Levels ${start}–${end} of ${MAX_LEVEL}`;
         const grid = document.getElementById("levelsGrid");
         grid.innerHTML = "";
         for (let lv = start; lv <= end; lv++) {
           const req = holdForLevel(lv);
-          const rew = dailyRewardForLevel(lv);
+          const rew = lv === 0 ? 80 : dailyRewardForLevel(lv);
           const div = document.createElement("div");
           div.className = "lvl-card" + (lv === currentLv ? " active" : "");
           div.innerHTML = `
@@ -424,21 +451,33 @@
         const dailyRew = dailyRewardForLevel(lv);
         const nextReq = lv < MAX_LEVEL ? holdForLevel(lv + 1) : null;
 
+        document.getElementById("connectWalletBtn").textContent = state.walletConnected ? "Wallet Connected" : "Connect Wallet";
+        document.getElementById("walletHeaderSub").textContent = state.walletConnected
+          ? `TON network • ${state.walletAddress}`
+          : "TON network • Wallet disconnected";
+        document.getElementById("walletConnStatus").textContent = state.walletConnected
+          ? `Connected (${state.walletAddress})`
+          : "Disconnected";
+
         document.getElementById("lpToggleBtn").textContent = `Pool: ${state.lpProfile} TON`;
         document.getElementById("headerLevel").textContent = `Level ${lv}`;
         document.getElementById("mineBalanceText").textContent = `${state.balance.toLocaleString()} $MEOW`;
         document.getElementById("dailyRateText").textContent = `${dailyRew.toLocaleString()} / Day`;
-        document.getElementById("nextLevelHint").textContent = nextReq
-          ? `Next Lv ${lv + 1}: hold ${nextReq.toLocaleString()} $MEOW`
-          : "Max Level 1,000 reached";
+        document.getElementById("nextLevelHint").textContent = !state.walletConnected
+          ? "Connect wallet to start 24h mining at Level 0."
+          : nextReq
+            ? `Next Lv ${lv + 1}: hold ${nextReq.toLocaleString()} $MEOW`
+            : "Max Level 1,000 reached";
 
         const now = Date.now();
-        const hasShift = Boolean(state.shiftStartMs);
+        const hasShift = state.walletConnected && Boolean(state.shiftStartMs);
         const ready = hasShift && (now - state.shiftStartMs >= SHIFT_MS);
-        document.getElementById("shiftStatusText").textContent = ready
-          ? "24h Shift Ready to Claim"
-          : hasShift ? "Mining Shift Active..." : "24h Shift Ready";
-        document.getElementById("startShiftBtn").disabled = hasShift && !ready;
+        document.getElementById("shiftStatusText").textContent = !state.walletConnected
+          ? "Connect wallet to auto-start mining at Level 0."
+          : ready
+            ? `Level ${lv} 24h shift ready to claim`
+            : `Level ${lv} mining shift active...`;
+        document.getElementById("startShiftBtn").disabled = !state.walletConnected || (hasShift && !ready);
         document.getElementById("claimShiftBtn").disabled = !ready;
 
         const priceStr = `${livePriceTon} TON`;
@@ -507,6 +546,18 @@
         };
       });
 
+      document.getElementById("connectWalletBtn").onclick = () => {
+        if (state.walletConnected) {
+          state.walletConnected = false;
+          state.walletAddress = "";
+          saveState();
+          render();
+          toast("Wallet disconnected");
+          return;
+        }
+        onWalletConnected("UQCSXoE...06QpML");
+      };
+
       document.getElementById("chartBtn").onclick = openChart;
       document.getElementById("chartBtnWallet").onclick = openChart;
 
@@ -525,7 +576,7 @@
       };
 
       document.getElementById("jumpMyLevelBtn").onclick = () => {
-        levelPage = Math.floor((getLevelFromHolding(state.holding) - 1) / PAGE_SIZE);
+        levelPage = Math.floor(getLevelFromHolding(state.holding) / PAGE_SIZE);
         render();
       };
       document.getElementById("prevPageBtn").onclick = () => {
@@ -538,6 +589,7 @@
       };
 
       document.getElementById("startShiftBtn").onclick = () => {
+        if (!state.walletConnected) return toast("Connect wallet first");
         state.shiftStartMs = Date.now();
         saveState();
         render();
@@ -548,7 +600,7 @@
         const lv = getLevelFromHolding(state.holding);
         const rew = dailyRewardForLevel(lv);
         state.balance += rew;
-        state.shiftStartMs = null;
+        state.shiftStartMs = Date.now(); // Auto-start next shift
         saveState();
         render();
         toast(`Claimed +${rew} $MEOW`);
@@ -577,6 +629,7 @@
 
       document.getElementById("withdrawBtn").onclick = () => {
         resetDay();
+        if (!state.walletConnected) return toast("Connect wallet first");
         const amt = Number(document.getElementById("withdrawInput").value || 0);
         const lv = getLevelFromHolding(state.holding);
         const cap = getTierDailyCap(lv);
