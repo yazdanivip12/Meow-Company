@@ -3,197 +3,204 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Meow Company — TON Tycoon</title>
+  <title>Meow Company — Luxury TON Tycoon</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script src="https://unpkg.com/@tonconnect/ui@latest/dist/tonconnect-ui.min.js"></script>
   <style>
     :root {
-      --bg: #e9f2f8;
-      --surface: #ffffff;
-      --surface-2: #f4f8fb;
-      --accent: #0ea5e9;
-      --accent-soft: rgba(14, 165, 233, 0.14);
-      --text: #0f172a;
-      --muted: #64748b;
-      --ok: #16a34a;
-      --border: #dbe7f0;
+      --bg: #1b060b;
+      --bg-grad: radial-gradient(circle at top, #5c0d22 0%, #2a0712 48%, #140308 100%);
+      --surface: rgba(46, 10, 22, 0.92);
+      --surface-2: rgba(74, 15, 34, 0.85);
+      --accent: #e11d48;
+      --accent-2: #fb7185;
+      --gold: #fcd34d;
+      --accent-soft: rgba(251, 113, 133, 0.18);
+      --text: #fff5f7;
+      --muted: #f3b8c5;
+      --ok: #34d399;
+      --border: rgba(251, 113, 133, 0.26);
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
+      background: var(--bg-grad);
       color: var(--text);
-      padding-bottom: 86px;
+      min-height: 100vh;
+      padding-bottom: 94px;
     }
     .app { max-width: 520px; margin: 0 auto; padding: 14px; }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 14px;
-      margin-bottom: 12px;
+      border-radius: 26px;
+      padding: 16px;
+      margin-bottom: 13px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
     .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .brand-row { display: flex; align-items: center; gap: 10px; }
+    .brand-row { display: flex; align-items: center; gap: 11px; }
     .mini-coin {
-      width: 36px;
-      height: 36px;
-      border-radius: 999px;
-      object-fit: cover;
-      border: 2px solid #bae6fd;
-      background: #f8fafc;
-      flex-shrink: 0;
+      width: 40px; height: 40px; border-radius: 999px; object-fit: cover;
+      border: 2px solid rgba(252, 211, 77, 0.75);
+      box-shadow: 0 0 18px rgba(225, 29, 72, 0.45);
+      background: #3b0b19; flex-shrink: 0;
     }
     .muted { color: var(--muted); font-size: 12px; line-height: 1.5; }
     .pill {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      padding: 5px 10px;
+      background: linear-gradient(180deg, rgba(251, 113, 133, 0.25), rgba(159, 18, 57, 0.45));
+      border: 1px solid rgba(252, 211, 77, 0.4);
+      color: #fff;
+      padding: 6px 12px;
       border-radius: 999px;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 800;
       text-align: center;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
     }
     .btn {
-      width: 100%;
-      border: 0;
-      border-radius: 12px;
-      padding: 11px 14px;
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
-      background: var(--accent);
+      width: 100%; border: 0; border-radius: 22px; padding: 13px 16px;
+      font-weight: 800; font-size: 14px; cursor: pointer;
+      background: linear-gradient(180deg, #ff4d79 0%, #e11d48 55%, #9f1239 100%);
       color: #fff;
+      box-shadow: 0 10px 24px rgba(225, 29, 72, 0.45), inset 0 2px 0 rgba(255, 255, 255, 0.32);
+      transition: transform 0.14s ease, filter 0.14s ease;
     }
-    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+    .btn-withdraw-puffy {
+      padding: 17px 20px;
+      font-size: 16px;
+      border-radius: 28px;
+      letter-spacing: 0.3px;
+      background: linear-gradient(180deg, #fb7185 0%, #e11d48 52%, #881337 100%);
+      box-shadow: 0 14px 30px rgba(225, 29, 72, 0.55), 0 0 0 2px rgba(252, 211, 77, 0.25), inset 0 3px 0 rgba(255, 255, 255, 0.38);
+    }
     .btn-ghost {
-      background: var(--surface-2);
+      background: linear-gradient(180deg, rgba(136, 19, 55, 0.72), rgba(76, 5, 25, 0.88));
       color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 7px 11px;
+      border: 1px solid rgba(251, 113, 133, 0.42);
+      border-radius: 18px;
+      padding: 9px 13px;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
     }
     .coin-stage {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 16px 10px;
-      background: var(--surface-2);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 18px 12px;
+      background: radial-gradient(circle at center, rgba(251, 113, 133, 0.18), rgba(38, 7, 18, 0.88));
       border: 1px solid var(--border);
-      border-radius: 16px;
-      margin: 10px 0;
+      border-radius: 24px;
+      margin: 12px 0;
     }
     .coin-stage img.hero-coin {
-      width: 152px;
-      height: 152px;
-      object-fit: contain;
-      border-radius: 999px;
-      filter: drop-shadow(0 10px 18px rgba(14, 165, 233, 0.22));
+      width: 156px; height: 156px; object-fit: contain; border-radius: 999px;
+      filter: drop-shadow(0 12px 26px rgba(225, 29, 72, 0.52));
     }
     .claim-bar-wrap {
-      margin: 10px 0 6px;
-      background: linear-gradient(90deg, #0284c7, #38bdf8, #0284c7);
+      margin: 12px 0 8px;
+      background: linear-gradient(90deg, #881337, #e11d48, #fb7185, #e11d48, #881337);
       border-radius: 999px;
-      padding: 12px 16px;
+      padding: 13px 18px;
       color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      font-weight: 800;
-      font-size: 17px;
-      box-shadow: 0 8px 20px rgba(14, 165, 233, 0.28);
+      display: flex; align-items: center; justify-content: center; gap: 9px;
+      font-weight: 900; font-size: 17px;
+      border: 1px solid rgba(252, 211, 77, 0.45);
+      box-shadow: 0 10px 24px rgba(225, 29, 72, 0.4), inset 0 2px 0 rgba(255, 255, 255, 0.3);
     }
     .progress-track {
-      width: 100%;
-      height: 8px;
-      background: #e2e8f0;
-      border-radius: 999px;
-      overflow: hidden;
-      margin: 8px 0 6px;
+      width: 100%; height: 10px; background: rgba(255, 255, 255, 0.1);
+      border-radius: 999px; overflow: hidden; margin: 8px 0 6px;
     }
     .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #0284c7, #38bdf8);
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, #f43f5e, #fcd34d);
       transition: width 0.25s ease;
     }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .grid-7 { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 10px; }
     .day-box {
       background: var(--surface-2); border: 1px solid var(--border);
-      border-radius: 10px; padding: 7px 3px; text-align: center; font-size: 11px;
+      border-radius: 16px; padding: 8px 3px; text-align: center; font-size: 11px;
     }
-    .day-box.done { border-color: var(--ok); background: rgba(22, 163, 74, 0.12); }
-    .day-box.current { border-color: var(--accent); font-weight: 800; }
+    .day-box.done { border-color: var(--ok); background: rgba(52, 211, 153, 0.16); }
+    .day-box.current { border-color: var(--gold); font-weight: 800; }
     .lvl-card {
       background: var(--surface-2); border: 1px solid var(--border);
-      border-radius: 14px; padding: 11px;
+      border-radius: 20px; padding: 12px;
     }
-    .lvl-card.active { border-color: var(--accent); background: var(--accent-soft); }
+    .lvl-card.active { border-color: var(--gold); background: var(--accent-soft); }
     .task-item, .hist-item {
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      padding: 10px 12px; border-radius: 12px; background: var(--surface-2);
-      border: 1px solid var(--border); margin-bottom: 8px; font-size: 12px;
+      padding: 12px 14px; border-radius: 20px; background: var(--surface-2);
+      border: 1px solid var(--border); margin-bottom: 9px; font-size: 12px;
     }
-    table.tier-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 10px;
+    .profile-banner {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 13px 14px; border-radius: 22px; margin-bottom: 12px;
+      background: linear-gradient(135deg, rgba(225, 29, 72, 0.35), rgba(76, 5, 25, 0.9));
+      border: 1px solid rgba(252, 211, 77, 0.35);
+    }
+    table.tier-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 12px; }
+    table.tier-table th, table.tier-table td {
+      padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left;
+    }
+    table.tier-table tr.active-row { background: var(--accent-soft); font-weight: 800; }
+    .branch-node {
+      margin-top: 8px; padding: 10px 12px; border-radius: 18px;
+      background: var(--surface-2); border-left: 4px solid var(--accent-2);
+      border-top: 1px solid var(--border); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border);
       font-size: 12px;
     }
-    table.tier-table th, table.tier-table td {
-      padding: 8px 10px;
-      border-bottom: 1px solid var(--border);
-      text-align: left;
-    }
-    table.tier-table tr.active-row {
-      background: var(--accent-soft);
-      font-weight: 700;
-    }
+    .branch-sub { margin-left: 16px; border-left-color: var(--gold); }
+    .branch-sub2 { margin-left: 32px; border-left-color: #fda4af; }
     .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
     .seg button {
-      padding: 9px; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--surface-2); color: var(--muted); font-weight: 700; cursor: pointer;
+      padding: 10px; border-radius: 18px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--muted); font-weight: 800; cursor: pointer;
     }
-    .seg button.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+    .seg button.active { background: var(--accent-soft); color: #fff; border-color: var(--accent-2); }
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
     .nav {
       position: fixed; bottom: 0; left: 0; right: 0;
-      background: #fff; border-top: 1px solid var(--border);
+      background: rgba(24, 5, 11, 0.94); backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
     }
     .nav-inner {
       max-width: 520px; margin: 0 auto;
-      display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px 4px;
+      display: grid; grid-template-columns: repeat(5, 1fr); padding: 7px 6px; gap: 4px;
     }
     .nav button {
       background: transparent; border: 0; color: var(--muted);
-      padding: 7px 2px; border-radius: 10px; font-size: 11px; font-weight: 700; cursor: pointer;
+      padding: 9px 2px; border-radius: 18px; font-size: 11px; font-weight: 800; cursor: pointer;
     }
-    .nav button.active { color: var(--accent); background: var(--accent-soft); }
+    .nav button.active {
+      color: #fff;
+      background: linear-gradient(180deg, rgba(251, 113, 133, 0.35), rgba(159, 18, 57, 0.65));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
     input {
-      width: 100%; padding: 10px 12px; border-radius: 12px;
+      width: 100%; padding: 13px 15px; border-radius: 20px;
       border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      font-size: 14px; outline: none;
     }
     .toast {
-      position: fixed; top: 12px; left: 50%; transform: translateX(-50%);
-      background: #0f172a; color: #fff; padding: 9px 14px; border-radius: 10px;
-      font-size: 12px; display: none; z-index: 999;
+      position: fixed; top: 14px; left: 50%; transform: translateX(-50%);
+      background: #4c0519; border: 1px solid var(--gold); color: #fff;
+      padding: 10px 16px; border-radius: 999px; font-size: 12px; display: none; z-index: 999;
     }
     .ad-backdrop {
-      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.72);
+      position: fixed; inset: 0; background: rgba(12, 2, 6, 0.8);
       display: none; align-items: center; justify-content: center; padding: 16px; z-index: 1000;
     }
     .ad-backdrop.open { display: flex; }
     .ad-modal {
-      width: 100%; max-width: 380px; background: #fff; color: var(--text);
-      border-radius: 18px; padding: 18px; border: 1px solid var(--border);
+      width: 100%; max-width: 380px; background: #2e0a16; color: var(--text);
+      border-radius: 26px; padding: 20px; border: 1px solid var(--border);
     }
   </style>
 </head>
@@ -206,7 +213,7 @@
         <strong>Sponsored Ad</strong>
         <span class="pill" id="adTimerPill">3s</span>
       </div>
-      <div class="muted" id="adPlacementText" style="margin-bottom:12px">
+      <div class="muted" id="adPlacementText" style="margin-bottom:14px">
         Watch partner ad to verify and credit your $MEOW reward.
       </div>
       <button class="btn" id="adConfirmBtn" type="button" disabled>Please wait...</button>
@@ -214,11 +221,12 @@
   </div>
 
   <div class="app">
+    <!-- Top Header & Profile Summary -->
     <div class="card row">
       <div class="brand-row">
         <img id="miniCoinImg" class="mini-coin" alt="MEOW" />
         <div>
-          <div style="font-weight:800;font-size:15px">Meow Company</div>
+          <div style="font-weight:900;font-size:15px">Meow Company</div>
           <div class="muted" id="walletHeaderSub">TON • Disconnected</div>
         </div>
       </div>
@@ -234,7 +242,7 @@
         <div class="row">
           <div>
             <div class="muted">$MEOW Live Price</div>
-            <div style="font-weight:800;font-size:16px" id="priceTonText">0.000025 TON</div>
+            <div style="font-weight:900;font-size:17px" id="priceTonText">0.000025 TON</div>
             <div class="muted" id="priceUsdText">Ref Pool Price</div>
           </div>
           <button class="btn-ghost" id="chartBtn" type="button">📈 Live Chart</button>
@@ -243,27 +251,27 @@
 
       <div class="card">
         <div class="row">
-          <div style="font-weight:800;font-size:20px" id="mineBalanceText">0 $MEOW</div>
+          <div style="font-weight:900;font-size:21px" id="mineBalanceText">0 $MEOW</div>
           <span class="pill" id="dailyRateText">0 / Day</span>
         </div>
 
         <div class="coin-stage">
           <img id="heroCoinImg" class="hero-coin" alt="MEOW Coin" />
-          <svg id="coinFallbackSvg" style="display:none" width="122" height="122" viewBox="0 0 120 120" aria-label="MEOW coin">
+          <svg id="coinFallbackSvg" style="display:none" width="124" height="124" viewBox="0 0 120 120" aria-label="MEOW coin">
             <defs>
-              <linearGradient id="meowGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#38bdf8" />
-                <stop offset="100%" stop-color="#0284c7" />
+              <linearGradient id="meowLux" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fb7185" />
+                <stop offset="100%" stop-color="#9f1239" />
               </linearGradient>
             </defs>
-            <circle cx="60" cy="60" r="54" fill="url(#meowGrad)" stroke="#e0f2fe" stroke-width="5" />
-            <circle cx="60" cy="60" r="42" fill="#f8fafc" />
-            <text x="60" y="66" text-anchor="middle" font-size="18" font-weight="800" fill="#0f172a">MEOW</text>
+            <circle cx="60" cy="60" r="54" fill="url(#meowLux)" stroke="#fcd34d" stroke-width="4" />
+            <circle cx="60" cy="60" r="41" fill="#2e0a16" />
+            <text x="60" y="66" text-anchor="middle" font-size="18" font-weight="900" fill="#fcd34d">MEOW</text>
           </svg>
-          <div class="muted" style="margin-top:8px" id="shiftStatusText">Connect wallet to auto-start mining at Level 0.</div>
+          <div class="muted" style="margin-top:9px" id="shiftStatusText">Connect wallet to auto-start mining at Level 0.</div>
         </div>
 
-        <div class="claim-bar-wrap" id="claimBarWrap">
+        <div class="claim-bar-wrap">
           <span>✦</span>
           <span id="dynamicShiftGain">+0 MEOW</span>
           <span>✦</span>
@@ -272,7 +280,7 @@
         <div class="progress-track">
           <div class="progress-fill" id="levelProgressFill"></div>
         </div>
-        <div class="row muted" style="margin-bottom:10px">
+        <div class="row muted" style="margin-bottom:12px">
           <span id="nextLevelHint">Connect wallet to start.</span>
           <span id="levelProgressPct">0%</span>
         </div>
@@ -297,11 +305,11 @@
         <div class="row">
           <div>
             <div class="muted">Wallet Holding ($MEOW)</div>
-            <div style="font-weight:800;font-size:20px" id="marketHoldingText">0</div>
+            <div style="font-weight:900;font-size:21px" id="marketHoldingText">0</div>
           </div>
           <span class="pill" id="marketLevelBadge">Lv 0</span>
         </div>
-        <div class="row" style="margin-top:8px">
+        <div class="row" style="margin-top:10px">
           <input id="holdInput" type="number" min="0" max="10000000" placeholder="Set holding e.g. 25000" />
           <button class="btn-ghost" id="applyHoldBtn" type="button">Update</button>
         </div>
@@ -319,7 +327,7 @@
             <button class="btn-ghost" id="nextPageBtn" type="button">Next</button>
           </div>
         </div>
-        <div class="grid-2" id="levelsGrid" style="margin-top:10px"></div>
+        <div class="grid-2" id="levelsGrid" style="margin-top:12px"></div>
       </div>
     </section>
 
@@ -331,7 +339,7 @@
           <span class="pill" id="streakText">Day 1 / 7</span>
         </div>
         <div class="grid-7" id="dailyGrid"></div>
-        <button class="btn" id="claimDailyBtn" type="button" style="margin-top:10px">Ad + Claim Daily Quest</button>
+        <button class="btn" id="claimDailyBtn" type="button" style="margin-top:12px">Ad + Claim Daily Quest</button>
       </div>
 
       <div class="card">
@@ -340,12 +348,21 @@
       </div>
     </section>
 
-    <!-- FRIENDS -->
+    <!-- FRIENDS + PROFILE & BRANCH TREE -->
     <section id="tab-friends" class="tab-panel">
+      <div class="profile-banner">
+        <div>
+          <div class="muted">Member Profile</div>
+          <div style="font-weight:900;font-size:15px" id="profileAddrText">Disconnected</div>
+          <div class="muted" id="profileStatsText">Lv 0 • Pool 20 TON</div>
+        </div>
+        <span class="pill" id="profileBranchBonus">0 $MEOW Tree</span>
+      </div>
+
       <div class="card">
         <div style="font-weight:800">Referrals</div>
         <div class="muted" style="margin:4px 0 10px">
-          Reward rule: A friend counts as <strong>Valid</strong> only after connecting a TON wallet and completing at least one 24h shift (+150 $MEOW once + 10% mining share).
+          Reward rule: Valid after connecting a TON wallet and finishing one 24h shift (+150 $MEOW once).
         </div>
         <div class="grid-2" style="margin-bottom:10px">
           <div class="lvl-card"><div class="muted">Total Invited</div><strong id="refTotalText">0</strong></div>
@@ -353,8 +370,40 @@
         </div>
         <div class="grid-2">
           <button class="btn" id="copyRefBtn" type="button">Copy Invite Link</button>
-          <button class="btn-ghost" id="simVerifyRefBtn" type="button">Verify 1 Pending</button>
+          <button class="btn-ghost" id="simVerifyRefBtn" type="button">Add Branch Wave</button>
         </div>
+      </div>
+
+      <div class="card">
+        <div style="font-weight:800">Referral Tree &amp; Branch Rewards</div>
+        <table class="tier-table">
+          <thead>
+            <tr>
+              <th>Branch</th>
+              <th>Network</th>
+              <th>Share</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="active-row">
+              <td>Tier 1</td>
+              <td>Direct Friends</td>
+              <td>10%</td>
+            </tr>
+            <tr>
+              <td>Tier 2</td>
+              <td>Friends of Friends</td>
+              <td>5%</td>
+            </tr>
+            <tr>
+              <td>Tier 3</td>
+              <td>Deep Branches</td>
+              <td>2%</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div id="branchTreeList" style="margin-top:10px"></div>
       </div>
     </section>
 
@@ -364,7 +413,7 @@
         <div class="row">
           <div>
             <div class="muted">$MEOW Live Price</div>
-            <div style="font-weight:800;font-size:16px" id="walletPriceTon">0.000025 TON</div>
+            <div style="font-weight:900;font-size:17px" id="walletPriceTon">0.000025 TON</div>
             <div class="muted" id="walletPriceUsd">Ref Pool Price</div>
           </div>
           <button class="btn-ghost" id="chartBtnWallet" type="button">📈 Live Chart</button>
@@ -372,12 +421,14 @@
       </div>
 
       <div class="card">
-        <div class="row" style="margin-bottom:8px">
+        <div class="row" style="margin-bottom:10px">
           <div style="font-weight:800">Wallet &amp; Payout</div>
           <button class="btn-ghost" id="lpToggleBtn" type="button">Pool: 20 TON</button>
         </div>
         <input id="withdrawInput" type="number" min="1" placeholder="Amount in $MEOW (min hold 5,000)" />
-        <button class="btn" id="withdrawBtn" type="button" style="margin-top:8px">Withdraw</button>
+        <button class="btn btn-withdraw-puffy" id="withdrawBtn" type="button" style="margin-top:12px">
+          ✦ Withdraw $MEOW ✦
+        </button>
 
         <table class="tier-table">
           <thead>
@@ -414,7 +465,7 @@
   <script>
     (function () {
       const COIN_IMG = "./1798460812794.png";
-      const STORAGE_KEY = "meow_company_v8";
+      const STORAGE_KEY = "meow_company_lux_v1";
       const JETTON = "EQCIivl3ugME2kT3msKVIivwlLPOKBj_NDaooLMNeR_EeoXo";
       const CHART_URL = `https://www.geckoterminal.com/ton/tokens/${JETTON}`;
       const MANIFEST_URL = `${window.location.origin}${window.location.pathname.replace(/\/[^/]*$/, "/")}tonconnect-manifest.json`;
@@ -463,6 +514,9 @@
         questDayKey: null,
         refsTotal: 0,
         refsValid: 0,
+        t2Count: 0,
+        t3Count: 0,
+        treeEarned: 0,
         tasksDone: {},
         withdrawHistory: [],
         earnHistory: []
@@ -476,8 +530,7 @@
       function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {} }
       function toast(msg) {
         const el = document.getElementById("toast");
-        el.textContent = msg;
-        el.style.display = "block";
+        el.textContent = msg; el.style.display = "block";
         clearTimeout(toast._t);
         toast._t = setTimeout(() => { el.style.display = "none"; }, 2400);
       }
@@ -515,13 +568,10 @@
           tonConnectUI = new window.TONCONNECT_UI.TonConnectUI({ manifestUrl: MANIFEST_URL });
           tonConnectUI.onStatusChange(async (wallet) => {
             if (wallet?.account?.address) {
-              state.walletConnected = true;
-              state.walletAddress = wallet.account.address;
+              state.walletConnected = true; state.walletAddress = wallet.account.address;
               if (!state.shiftStartMs) state.shiftStartMs = Date.now();
               const realHolding = await fetchRealJettonHolding(wallet.account.address);
-              if (typeof realHolding === "number" && !Number.isNaN(realHolding)) {
-                state.holding = Math.floor(realHolding);
-              }
+              if (typeof realHolding === "number" && !Number.isNaN(realHolding)) state.holding = Math.floor(realHolding);
               saveState(); render(); toast("TON wallet connected");
             } else {
               state.walletConnected = false; state.walletAddress = "";
@@ -596,11 +646,28 @@
       function renderTierTable() {
         const tiers = LP_TIERS[state.lpProfile];
         const active = getActiveTier(state.holding);
-        const body = document.getElementById("withdrawTierBody");
-        body.innerHTML = tiers.map((t) => {
+        document.getElementById("withdrawTierBody").innerHTML = tiers.map((t) => {
           const isAct = active && active.name === t.name;
           return `<tr class="${isAct ? "active-row" : ""}"><td>${t.name}</td><td>${t.minHold.toLocaleString()}</td><td>${t.cap.toLocaleString()} $MEOW</td></tr>`;
         }).join("");
+      }
+
+      function renderBranchTree() {
+        const el = document.getElementById("branchTreeList");
+        const t1Bonus = state.refsValid * 150;
+        const t2Bonus = state.t2Count * 60;
+        const t3Bonus = state.t3Count * 24;
+        el.innerHTML = `
+          <div class="branch-node">
+            <strong>You</strong> • Direct Valid: ${state.refsValid} (10% • +${t1Bonus.toLocaleString()} $MEOW)
+          </div>
+          <div class="branch-node branch-sub">
+            ↳ <strong>Tier 2 Branches</strong>: ${state.t2Count} friends invited by your friends (5% • +${t2Bonus.toLocaleString()} $MEOW)
+          </div>
+          <div class="branch-node branch-sub2">
+            ↳ <strong>Tier 3 Branches</strong>: ${state.t3Count} deep invites (2% • +${t3Bonus.toLocaleString()} $MEOW)
+          </div>
+        `;
       }
 
       function renderLevels(currentLv) {
@@ -639,6 +706,10 @@
 
         document.getElementById("connectWalletBtn").textContent = state.walletConnected ? "Connected" : "Connect";
         document.getElementById("walletHeaderSub").textContent = state.walletConnected ? `TON • ${shortAddr}` : "TON • Disconnected";
+        document.getElementById("profileAddrText").textContent = state.walletConnected ? shortAddr : "Disconnected Wallet";
+        document.getElementById("profileStatsText").textContent = `Lv ${lv} • Pool ${state.lpProfile} TON • Hold ${state.holding.toLocaleString()}`;
+        document.getElementById("profileBranchBonus").textContent = `${state.treeEarned.toLocaleString()} $MEOW Tree`;
+
         document.getElementById("lpToggleBtn").textContent = `Pool: ${state.lpProfile} TON`;
         document.getElementById("headerLevel").textContent = `Lv ${lv}`;
         document.getElementById("mineBalanceText").textContent = `${state.balance.toLocaleString()} $MEOW`;
@@ -717,6 +788,7 @@
         document.getElementById("refTotalText").textContent = String(state.refsTotal);
         document.getElementById("refValidText").textContent = String(state.refsValid);
 
+        renderBranchTree();
         renderTierTable();
         renderHistory();
       }
@@ -783,9 +855,15 @@
         saveState(); render(); toast("Invite link copied");
       };
       document.getElementById("simVerifyRefBtn").onclick = () => {
-        if (state.refsTotal <= state.refsValid) return toast("No pending friends");
-        state.refsValid += 1; state.balance += 150; pushEarn("Valid Referral Bonus", 150);
-        saveState(); render(); toast("Verified 1 friend (+150 $MEOW)");
+        if (state.refsTotal <= state.refsValid) state.refsTotal += 1;
+        state.refsValid += 1;
+        state.t2Count += 2;
+        state.t3Count += 3;
+        const bonus = 150 + (2 * 60) + (3 * 24);
+        state.balance += bonus;
+        state.treeEarned += bonus;
+        pushEarn("Referral Branch Wave", bonus);
+        saveState(); render(); toast(`Branch wave +${bonus} $MEOW`);
       };
       document.getElementById("histWithdrawTab").onclick = () => { historyTab = "withdraw"; document.getElementById("histWithdrawTab").classList.add("active"); document.getElementById("histEarnTab").classList.remove("active"); renderHistory(); };
       document.getElementById("histEarnTab").onclick = () => { historyTab = "earn"; document.getElementById("histEarnTab").classList.add("active"); document.getElementById("histWithdrawTab").classList.remove("active"); renderHistory(); };
